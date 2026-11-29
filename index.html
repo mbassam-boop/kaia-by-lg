@@ -820,24 +820,25 @@ html.nav-tucked .burger { translate: 0 calc(-100% - 30px); opacity: 0; pointer-e
 .cx-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .cx-track { display: flex; width: 300%; height: 100%; will-change: transform; }
 .cx-panel { position: relative; flex: 0 0 calc(100% / 3); height: 100%; overflow: hidden; background: #2b2a1e; }
-.cx-call {
-  box-sizing: border-box; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  align-items: center; gap: clamp(24px, 4vw, 72px);
-  padding: clamp(60px, 9vh, 100px) clamp(24px, 7vw, 120px);
-  background: #353425;
-}
+.cx-call { isolation: isolate; background: #262318; }
 .cx-call-image {
-  display: block; width: min(100%, 96vh); aspect-ratio: 4 / 3;
-  object-fit: cover; object-position: right center; justify-self: end;
-  border-radius: clamp(16px, 2vw, 28px);
-  outline: 1px solid rgba(217, 201, 172, .24); outline-offset: -1px;
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: 90% 65%; pointer-events: none;
+  -webkit-mask-image: var(--call-photo-mask, none); mask-image: var(--call-photo-mask, none);
+}
+html[dir="rtl"] .cx-call-image { transform: scaleX(-1); }
+.cx-call .cx-shade { pointer-events: none; }
+@media (min-aspect-ratio: 5 / 2) {
+  .cx-call-image {
+    inset-inline-start: auto; width: auto; max-width: 100%; object-fit: contain;
+    --call-photo-mask: linear-gradient(to right, transparent, #000 26%);
+  }
 }
 .cx-bg { position: absolute; top: 0; left: -6%; width: 112%; height: 100%; object-fit: cover; object-position: 70% 50%; will-change: transform; }
 .cx-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(31, 30, 21, .88) 0%, rgba(31, 30, 21, .55) 36%, rgba(31, 30, 21, 0) 62%); }
 html[dir="rtl"] .cx-shade { background: linear-gradient(270deg, rgba(31, 30, 21, .88) 0%, rgba(31, 30, 21, .55) 36%, rgba(31, 30, 21, 0) 62%); }
 html[dir="rtl"] .cx-bg { transform: scaleX(-1); }
 .cx-copy { position: absolute; inset-inline-start: clamp(24px, 7vw, 120px); top: 50%; translate: 0 -50%; max-width: min(560px, 44vw); color: #f3f0e6; }
-.cx-call .cx-copy { position: relative; inset: auto; translate: none; max-width: none; }
 .cx-copy > * { opacity: var(--a, 1); transform: translateY(calc((1 - var(--a, 1)) * 26px)); }
 .cx-eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #bca585; }
 .cx-h { font-family: var(--display); font-size: clamp(2.8rem, 6vw, 5.6rem); line-height: .98; letter-spacing: -.04em; margin: 14px 0 0; font-weight: 700; color: #f3f0e6; }
@@ -881,15 +882,9 @@ html[dir="rtl"] .cx-steps i::after { transform-origin: right; }
 @media (max-width: 700px) {
   .cx { margin-top: -28px; border-radius: 28px 28px 0 0; }
   .cx-bg { left: -4%; width: 108%; object-position: 76% 50%; }
-  .cx-shade, html[dir="rtl"] .cx-shade { background: linear-gradient(0deg, rgba(31, 30, 21, .94) 0%, rgba(31, 30, 21, .6) 42%, rgba(31, 30, 21, 0) 72%); }
+  .cx-panel:not(.cx-call) .cx-shade { background: linear-gradient(0deg, rgba(31, 30, 21, .94) 0%, rgba(31, 30, 21, .6) 42%, rgba(31, 30, 21, 0) 72%); }
   .cx-copy { inset-inline: 22px; top: auto; bottom: 84px; translate: none; max-width: none; }
   .cx-h { font-size: clamp(2.5rem, 12vw, 3.4rem); }
-  .cx-call {
-    grid-template-columns: minmax(0, 1fr); align-content: center;
-    gap: clamp(14px, 2.6vh, 26px); padding: 58px 22px 48px;
-  }
-  .cx-call-image { grid-row: 1; width: min(100%, 48svh); aspect-ratio: 5 / 4; justify-self: center; }
-  .cx-call .cx-h { font-size: clamp(2.3rem, min(12vw, 7vh), 3.4rem); }
   .cx-call .cx-num { margin-top: 14px; }
   .cx-call .cx-btns { margin-top: 16px; }
   .cx-p3 .cx-copy { top: calc(70px + env(safe-area-inset-top, 0px)); bottom: auto; max-width: none; }
@@ -914,6 +909,34 @@ html[dir="rtl"] .cx-steps i::after { transform-origin: right; }
 .cx.flat .cx-p3 .cx-copy, .cx.flat .cx-p3 .ct-form { position: relative; inset: auto; top: auto; translate: none; width: auto; max-width: none; margin-inline: 18px; }
 .cx.flat .cx-copy > *, .cx.flat .ct-form { opacity: 1 !important; transform: none !important; }
 .cx.flat .cx-steps { display: none; }
+
+@media (max-width: 700px) and (orientation: landscape) {
+  .cx-call .cx-copy { inset-inline: clamp(24px, 7vw, 120px) auto; top: 50%; bottom: auto; translate: 0 -50%; max-width: 47%; }
+  .cx-call .cx-h { font-size: clamp(2rem, 6vw, 3.4rem); }
+  .cx-call .cx-btn { padding-inline: 14px; }
+}
+
+@media (max-width: 700px) and (orientation: portrait), (max-aspect-ratio: 9 / 10) {
+  .cx-call {
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .cx-call-image {
+    position: relative; inset: auto; grid-area: 1 / 1;
+    width: 100%; height: 100%; min-height: 0; max-height: 125vw; object-fit: cover;
+    --call-photo-mask: linear-gradient(#000 84%, transparent);
+  }
+  html[dir="rtl"] .cx-call-image { transform: none; }
+  .cx-call .cx-shade { display: none; }
+  .cx-call .cx-copy {
+    position: relative; grid-area: 2 / 1; inset: auto; translate: none; max-width: none;
+    padding: 10px clamp(22px, 6vw, 64px) calc(70px + env(safe-area-inset-bottom, 0px));
+  }
+  .cx-call .cx-h { font-size: clamp(2.3rem, min(12vw, 7vh), 3.4rem); }
+  .cx.flat .cx-call { grid-template-rows: auto auto; align-content: start; }
+  .cx.flat .cx-call-image { height: min(125vw, 50svh); }
+  .cx.flat .cx-call .cx-copy { padding-block-end: 36px; }
+}
 
 /* --- contact fixes --- */
 /* sharp pictures: original size, no zoom, just a gentle sideways drift */
@@ -1488,6 +1511,8 @@ html[lang=ar] .stage-bottom { direction: rtl; }
       <div class="cx-track">
 
         <article class="cx-panel cx-call" aria-label="Call us">
+          <img class="cx-call-image" src="assets/contact/ivory-telephone-and-antique-books.png" alt="" loading="lazy">
+          <div class="cx-shade" aria-hidden="true"></div>
           <div class="cx-copy">
             <div class="cx-eyebrow" data-ar="تواصل معنا">Contact</div>
             <h2 class="cx-h" data-ar="لنتحدّث">Let's <em>Talk</em></h2>
@@ -1497,7 +1522,6 @@ html[lang=ar] .stage-bottom { direction: rtl; }
               <a class="cx-btn ghost" id="cxWa" href="https://wa.me/962790726222" target="_blank" rel="noopener" data-ar="واتساب">WhatsApp</a>
             </div>
           </div>
-          <img class="cx-call-image" src="assets/contact/ivory-telephone-and-antique-books.png" alt="" loading="lazy">
         </article>
 
         <article class="cx-panel" aria-label="Visit us">
