@@ -511,6 +511,7 @@ html[lang=ar] .bey-sub { max-width: 24em; }
 /* services on phones: taller, doorway-shaped arches that fill the screen, centred */
 @media (max-width: 700px) {
   .services-head { margin-bottom: 26px; }
+  .services-head h2 { --services-title-color: #fff; color: var(--services-title-color); }
   .services .arch-box { width: min(100%, calc((100svh - 340px) / 1.25)); }
   .arch-wrap, .arch { aspect-ratio: 1 / 1.25; }
   .door { width: 28%; aspect-ratio: 1 / 1.6; }
@@ -1789,7 +1790,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
       const up = seg(q, .3 + i * .035, .62 + i * .035);
       const fill = seg(p, i / n * .4, i / n * .4 + .1);
       l.style.transform = `translateY(${(1 - up) * 110}%)`;
-      l.style.color = `color-mix(in srgb, var(--fg) ${Math.round(fill * 100)}%, var(--faint))`;
+      l.style.color = `var(--services-title-color, color-mix(in srgb, var(--fg) ${Math.round(fill * 100)}%, var(--faint)))`;
     });
     const eb = seg(q, .2, .5);
     eyebrow.style.opacity = eb;
