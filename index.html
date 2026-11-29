@@ -508,16 +508,6 @@ html[lang=ar] .bey-sub { max-width: 24em; }
 /* "View more" is hidden; the work pages open from a sector card or from "Explore our work" */
 .sec-more-row { display: none !important; }
 
-/* services on phones: taller, doorway-shaped arches that fill the screen, centred */
-@media (max-width: 700px) {
-  .services-head { margin-bottom: 26px; }
-  .services-head h2 { --services-title-color: #fff; color: var(--services-title-color); }
-  .services .arch-box { width: min(100%, calc((100svh - 340px) / 1.25)); }
-  .arch-wrap, .arch { aspect-ratio: 1 / 1.25; }
-  .door { width: 28%; aspect-ratio: 1 / 1.6; }
-  .svc-layer { margin-top: 26px; }
-}
-
 /* menu: fresh wording with a small gold number before each item */
 .menu-list .mn { display: inline-block; font-size: .26em; font-weight: 600; letter-spacing: .12em; color: #bca585; vertical-align: top;
   margin-top: .7em; margin-inline-end: .9em; min-width: 2ch; font-family: var(--display); }
@@ -589,7 +579,6 @@ html[lang="ar"] .rs-card p { max-width: none; }
 /* service icons: just the icon, no white tile behind it */
 .svc .ic { background: none; box-shadow: none; border-radius: 0; width: clamp(34px, 3.6vw, 46px); color: #2a291d; }
 .svc .ic svg { width: 100%; height: 100%; stroke-width: 1.6; }
-@media (max-width: 700px) { .svc .ic { color: var(--fg); width: 36px; } }
 
 /* work pages: logos and posts rise in as they scroll into view (not all at once when the page opens) */
 .ov .rv { opacity: 0; translate: 0 40px; animation: none;
@@ -628,14 +617,28 @@ html[lang="ar"] .sg-tag b em { font-family: inherit; font-size: inherit; }
 .sg-steps b { display: block; margin-top: 8px; font-size: 1.2rem; }
 .sg-steps span { display: block; margin-top: 4px; font-size: .92rem; color: #8b8873; line-height: 1.4; }
 @media (max-width: 700px) {
-  .sg { height: 300vh; }
-  .sg-tag { inset-inline-start: 22px; }
-  .sg-line { font-size: 1.6rem; margin-top: 12px; }
-  .sg-steps { flex-direction: column; gap: 10px; margin-top: 20px; }
-  .sg-steps div, .sg-steps div + div { border: 0; padding: 0; }
-  .sg-steps b { font-size: 1rem; margin-top: 2px; } .sg-steps span { font-size: .82rem; }
+  .sg { height: auto; background: #353425; color: #fff; }
+  .sg-stage {
+    position: relative; height: auto; overflow: visible; background: inherit;
+    display: grid; gap: clamp(24px, 4vw, 32px);
+    padding: calc(68px + env(safe-area-inset-top, 0px)) clamp(18px, 4.5vw, 32px) 36px;
+  }
+  .sg-photo { position: relative; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; }
+  .sg-tag, .sg-shade { display: none; }
+  .sg-text { position: static; opacity: 1; }
+  .sg-eyebrow { color: #d9c9ac; }
+  .sg-line { font-size: clamp(1.5rem, 5.5vw, 2.05rem); line-height: 1.2; margin-top: 12px; text-wrap: pretty; }
+  .sg-line .w, .sg-line .w.on, .sg-line .w.gold.on { color: #fff; }
+  .sg-steps { display: grid; margin-top: 22px; opacity: 1; transform: none; }
+  .sg-steps div, .sg-steps div + div {
+    display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 14px;
+    border: 0; border-block-start: 1px solid rgba(217, 201, 172, .35); padding: 12px 0;
+  }
+  .sg-steps i { grid-row: span 2; padding-top: .22em; color: #d9c9ac; }
+  .sg-steps b { font-size: 1rem; margin: 0; }
+  .sg-steps span { grid-column: 2; font-size: .88rem; margin: 0; color: #ece6d8; }
 }
-/* results now follow the white strategy section */
+/* results keep their white background after the strategy section */
 .rs { background: #fff !important; }
 
 /* logo stays visible all the way down: full size on the hero, smaller after it; olive over light sections, cream over dark */
@@ -825,8 +828,9 @@ html.nav-tucked .burger { translate: 0 calc(-100% - 30px); opacity: 0; pointer-e
 }
 .cx-call-image {
   display: block; width: min(100%, 96vh); aspect-ratio: 4 / 3;
-  object-fit: cover; object-position: right; justify-self: end;
+  object-fit: cover; object-position: right center; justify-self: end;
   border-radius: clamp(16px, 2vw, 28px);
+  outline: 1px solid rgba(217, 201, 172, .24); outline-offset: -1px;
 }
 .cx-bg { position: absolute; top: 0; left: -6%; width: 112%; height: 100%; object-fit: cover; object-position: 70% 50%; will-change: transform; }
 .cx-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(31, 30, 21, .88) 0%, rgba(31, 30, 21, .55) 36%, rgba(31, 30, 21, 0) 62%); }
@@ -884,7 +888,7 @@ html[dir="rtl"] .cx-steps i::after { transform-origin: right; }
     grid-template-columns: minmax(0, 1fr); align-content: center;
     gap: clamp(14px, 2.6vh, 26px); padding: 58px 22px 48px;
   }
-  .cx-call-image { grid-row: 1; width: min(100%, 48vh); justify-self: center; }
+  .cx-call-image { grid-row: 1; width: min(100%, 48svh); aspect-ratio: 5 / 4; justify-self: center; }
   .cx-call .cx-h { font-size: clamp(2.3rem, min(12vw, 7vh), 3.4rem); }
   .cx-call .cx-num { margin-top: 14px; }
   .cx-call .cx-btns { margin-top: 16px; }
@@ -1166,10 +1170,36 @@ html[lang=ar] .stage-bottom { direction: rtl; }
 @media (prefers-reduced-motion: reduce) { .sec-title .w > span, .sec-desc { animation: none; } }
 
 @media (max-width: 700px) {
-  .services .wrap { padding-block: 0; }
-  .svc-layer { position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; margin-top: 32px; }
-  .svc, .svc.on-bg { position: static; width: auto; }
-  .svc span { color: var(--fg); }
+  .services .svc-sticky {
+    height: 100svh;
+    padding-block: calc(68px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  .services-head { margin-bottom: clamp(24px, 5svh, 42px); }
+  .services-head h2 { --services-title-color: #fff; color: var(--services-title-color); }
+  .services .arch-box {
+    width: min(100%, 36rem); display: grid; align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: clamp(10px, 2svh, 22px) clamp(6px, 2vw, 15px);
+  }
+  .services .arch-wrap { grid-area: 1 / 2 / span 3; }
+  .services .arch-wrap, .services .arch { aspect-ratio: 1 / 1.25; }
+  .services .door { width: 29%; aspect-ratio: 1 / 1.45; }
+  .svc-layer { display: contents; }
+  .services .svc { position: static; width: auto; gap: 6px; color: #fff; }
+  .svc:nth-child(-n+3) { grid-column: 1; }
+  .svc:nth-child(n+4) { grid-column: 3; }
+  .svc:nth-child(3n+1) { grid-row: 1; }
+  .svc:nth-child(3n+2) { grid-row: 2; }
+  .svc:nth-child(3n) { grid-row: 3; }
+  .svc .ic { color: inherit; width: clamp(26px, 6vw, 38px); }
+  .svc span { color: inherit; font-size: clamp(.68rem, 2.35vw, .9rem); overflow-wrap: anywhere; }
+}
+@media (max-width: 700px) and (max-height: 575px) {
+  .services { height: auto; }
+  .services .svc-sticky { position: static; height: auto; overflow: visible; }
+  .services + .beyond { margin-top: 0; }
+  .services + .beyond .bey-sticky.is-early { position: sticky; }
 }
 
 @media (max-width: 820px) {
@@ -1467,7 +1497,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
               <a class="cx-btn ghost" id="cxWa" href="https://wa.me/962790726222" target="_blank" rel="noopener" data-ar="واتساب">WhatsApp</a>
             </div>
           </div>
-          <img class="cx-call-image" src="assets/contact/talk.webp" alt="" loading="lazy">
+          <img class="cx-call-image" src="assets/contact/ivory-telephone-and-antique-books.png" alt="" loading="lazy">
         </article>
 
         <article class="cx-panel" aria-label="Visit us">
@@ -1755,6 +1785,8 @@ html[lang=ar] .stage-bottom { direction: rtl; }
   const sec = document.getElementById('services');
   if (!sec) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone = matchMedia('(max-width: 700px)');
+  const shortPhone = matchMedia('(max-width: 700px) and (max-height: 575px)');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const ease = t => 1 - Math.pow(1 - t, 3);
   const seg = (p, a, b) => ease(clamp((p - a) / (b - a), 0, 1));   // 0→1 while p goes a→b
@@ -1782,9 +1814,10 @@ html[lang=ar] .stage-bottom { direction: rtl; }
   eyebrow.classList.remove('fade', 'reveal-wait');
   function update() {
     const r = sec.getBoundingClientRect();
-    const raw = reduce ? 1 : clamp(-r.top / (r.height - innerHeight), 0, 1);
+    const still = reduce || shortPhone.matches;
+    const raw = still ? 1 : clamp(-r.top / (r.height - innerHeight), 0, 1);
     const p = clamp(raw / .42, 0, 1);                  // build the arches
-    const q = reduce ? 1 : clamp((innerHeight - r.top) / innerHeight, 0, 1);   // 0→1 while the section scrolls in
+    const q = still ? 1 : clamp((innerHeight - r.top) / innerHeight, 0, 1);   // 0→1 while the section scrolls in
     const n = letters.length;
     letters.forEach((l, i) => {
       const up = seg(q, .3 + i * .035, .62 + i * .035);
@@ -1799,7 +1832,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
       el.style.transform = `translateY(${(1 - seg(p, a, b)) * 101}%)`;
     });
     icons.forEach((el, i) => {
-      const a = .62 + rank[i] * .08, e = seg(p, a, a + .14);
+      const a = .62 + rank[i] * .08, e = phone.matches ? 1 : seg(p, a, a + .14);
       el.style.opacity = e;
       el.style.transform = `translateY(${(1 - e) * 28}px)`;
     });
@@ -1809,9 +1842,8 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     // 3) the scene rushes toward the doorway and you pass through it.
     const door = parts[3][0], leaf = door.firstElementChild, box = door.closest('.arch-box');
     const inOut = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    const near = reduce ? 0 : seg(raw, .42, .52);                         // 1
-    const swing = reduce ? 0 : inOut(clamp((raw - .46) / .15, 0, 1));    // 2: slow start, slow finish
-    const z = reduce ? 0 : clamp((raw - .57) / .13, 0, 1);               // 3: done by .70
+    const near = still ? 0 : seg(raw, .42, .52);                         // 1
+    const swing = still ? 0 : inOut(clamp((raw - .46) / .15, 0, 1));    // 2: slow start, slow finish
     leaf.style.transform = `perspective(${door.offsetWidth * 2.2}px) rotateY(${swing * 92}deg)`;
     leaf.style.filter = `brightness(${1 - swing * .45})`;
     leaf.style.opacity = swing > .93 ? Math.max(0, 1 - (swing - .93) / .07) : 1;
@@ -1820,7 +1852,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     // so the arches slide past you like a tunnel while the door opens
     const cx = door.offsetLeft + door.offsetWidth / 2, cy = door.offsetTop + door.offsetHeight * .55;
     const big = 1.8 * Math.max(innerWidth / door.offsetWidth, innerHeight / door.offsetHeight);
-    const cam = reduce ? 0 : clamp((raw - .45) / .25, 0, 1);            // .45 → .70
+    const cam = still ? 0 : clamp((raw - .45) / .25, 0, 1);            // .45 → .70
     box.style.transform = '';
     door.parentElement.style.overflow = cam > 0 ? 'visible' : '';   // arches are built by now; let them grow past the frame
     // [element, how late it starts moving, how big it ends]
@@ -3564,6 +3596,7 @@ return {};
   if (!sec) return;
   const AR = window.SITE_LANG === 'ar', RTL = document.documentElement.dir === 'rtl';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone = matchMedia('(max-width: 700px)');
   const stage = sec.querySelector('.sg-stage'), photo = sec.querySelector('.sg-photo'), video = sec.querySelector('.sg-video');
   const tag = sec.querySelector('.sg-tag'), shade = sec.querySelector('.sg-shade'), text = sec.querySelector('.sg-text');
   const line = sec.querySelector('.sg-line'), steps = sec.querySelector('.sg-steps');
@@ -3588,15 +3621,15 @@ return {};
 
   let lit = -1;
   function update() {
-    const r = sec.getBoundingClientRect(), W = stage.clientWidth, H = stage.clientHeight, phone = W <= 700;
-    const p = clamp(-r.top / (r.height - H));
+    const r = sec.getBoundingClientRect(), H = phone.matches ? innerHeight : stage.clientHeight;
     // play the build once when the section fills the screen; reset when the visitor goes back above it
     if (r.top < H * 2.5) load();   // start downloading the video well before the section arrives
     if (r.top > H) { played = false; sec.classList.remove('done'); }
     if (!played && r.top <= H * .85 && !reduce) { played = true; load(); try { video.currentTime = 0; } catch (e) {} video.play().catch(() => {}); }
-    // shrink: full screen -> frame (left on desktop, top on phones)
-    const end = phone ? { x: 20, y: 76, w: W - 40, h: Math.round((W - 40) * .62) } : { x: W * .06, y: H * .14, w: W * .34, h: H * .72 };
-    if (RTL && !phone) end.x = W - end.x - end.w;
+    if (phone.matches) return;   // the mobile photo and text stay in the regular page flow
+    const W = stage.clientWidth, p = clamp(-r.top / (r.height - H));
+    const end = { x: W * .06, y: H * .14, w: W * .34, h: H * .72 };
+    if (RTL) end.x = W - end.x - end.w;
     const t = clamp((p - .08) / .42), k = reduce ? (p > .2 ? 1 : 0) : smooth(t);
     photo.style.left = `${end.x * k}px`; photo.style.top = `${end.y * k}px`;
     photo.style.width = `${W + (end.w - W) * k}px`; photo.style.height = `${H + (end.h - H) * k}px`;
@@ -3604,13 +3637,16 @@ return {};
     tag.style.opacity = (1 - clamp((p - .1) / .2)).toFixed(3);
     shade.style.opacity = (1 - clamp((p - .15) / .35) * .75).toFixed(3);
     // words and steps
-    if (phone) Object.assign(text.style, { left: '20px', right: '20px', top: `${end.y + end.h + 26}px`, transform: 'none' });
-    else Object.assign(text.style, RTL ? { right: `${W * .46}px`, left: `${W * .06}px` } : { left: `${W * .46}px`, right: `${W * .06}px` }, { top: '50%', transform: 'translateY(-50%)' });
+    Object.assign(text.style, RTL ? { right: `${W * .46}px`, left: `${W * .06}px` } : { left: `${W * .46}px`, right: `${W * .06}px` }, { top: '50%', transform: 'translateY(-50%)' });
     text.style.opacity = clamp((p - .35) / .12).toFixed(3);
     const n = Math.round(clamp((p - .42) / .4) * words.length);
     if (n !== lit) { lit = n; words.forEach((w, i) => w.classList.toggle('on', i < n)); }
     steps.classList.toggle('on', p > .84);
   }
+  phone.addEventListener('change', () => {
+    if (phone.matches) [photo, tag, shade, text].forEach(el => el.removeAttribute('style'));
+    update();
+  });
   let ticking = false;
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
   addEventListener('resize', update);
