@@ -821,7 +821,6 @@ html.nav-tucked .burger { translate: 0 calc(-100% - 30px); opacity: 0; pointer-e
 .cx-track { display: flex; width: 300%; height: 100%; will-change: transform; }
 .cx-panel { position: relative; flex: 0 0 calc(100% / 3); height: 100%; overflow: hidden; background: #2b2a1e; }
 .cx-call { isolation: isolate; background: #262318; }
-.cx-call-backdrop { display: none; }
 .cx-call-image {
   position: absolute; inset: 0; display: block; width: 100%; height: 100%;
   object-fit: cover; object-position: 90% 65%; pointer-events: none;
@@ -918,31 +917,21 @@ html[dir="rtl"] .cx-steps i::after { transform-origin: right; }
 }
 
 @media (max-width: 700px) and (orientation: portrait), (max-aspect-ratio: 9 / 10) {
-  .cx-call {
-    display: grid; grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
-  }
-  .cx-call-backdrop {
-    position: absolute; inset: 0; display: block; width: 100%; height: 100%;
-    object-fit: cover; object-position: left bottom; pointer-events: none;
-  }
   .cx-call-image {
-    position: relative; inset: auto; grid-area: 1 / 1;
-    width: 100%; height: 100%; min-height: 0; max-height: 125vw; object-fit: cover;
-    --call-photo-mask: linear-gradient(#000 84%, transparent);
+    inset: auto 0 0; width: 100%; height: max(100%, min(118%, 246vw));
+    object-position: 60% 43%;
   }
-  html[dir="rtl"] .cx-call-image { transform: none; }
   .cx-call .cx-shade, html[dir="rtl"] .cx-call .cx-shade {
-    background: linear-gradient(180deg, transparent 48%, rgba(38, 35, 24, .68) 76%, rgba(38, 35, 24, .78) 100%);
+    background: linear-gradient(180deg, transparent 37%, rgba(27, 24, 16, .48) 56%, rgba(27, 24, 16, .66) 74%, rgba(27, 24, 16, .78) 100%);
   }
   .cx-call .cx-copy {
-    position: relative; grid-area: 2 / 1; inset: auto; translate: none; max-width: none;
-    padding: 10px clamp(22px, 6vw, 64px) calc(70px + env(safe-area-inset-bottom, 0px));
+    inset-inline: clamp(22px, 6vw, 64px); top: auto;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px)); translate: none; max-width: none;
   }
+  .cx-call .cx-eyebrow { color: #e5d7bc; }
   .cx-call .cx-h { font-size: clamp(2.3rem, min(12vw, 7vh), 3.4rem); }
-  .cx.flat .cx-call { grid-template-rows: auto auto; align-content: start; }
-  .cx.flat .cx-call-image { height: min(125vw, 50svh); }
-  .cx.flat .cx-call .cx-copy { padding-block-end: 36px; }
+  .cx.flat .cx-call { min-height: max(92svh, 460px); }
+  .cx.flat .cx-call .cx-copy { bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* --- contact fixes --- */
@@ -1518,8 +1507,10 @@ html[lang=ar] .stage-bottom { direction: rtl; }
       <div class="cx-track">
 
         <article class="cx-panel cx-call" aria-label="Call us">
-          <img class="cx-call-backdrop" src="assets/contact/ivory-telephone-and-antique-books.png" alt="" loading="lazy">
-          <img class="cx-call-image" src="assets/contact/ivory-telephone-and-antique-books.png" alt="" loading="lazy">
+          <picture>
+            <source media="(max-width: 700px) and (orientation: portrait), (max-aspect-ratio: 9 / 10)" srcset="assets/contact/ivory-telephone-portrait.png">
+            <img class="cx-call-image" src="assets/contact/ivory-telephone-and-antique-books.png" alt="" loading="lazy">
+          </picture>
           <div class="cx-shade" aria-hidden="true"></div>
           <div class="cx-copy">
             <div class="cx-eyebrow" data-ar="تواصل معنا">Contact</div>
