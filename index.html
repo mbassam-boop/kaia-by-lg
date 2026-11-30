@@ -156,7 +156,14 @@ h2 { font-family: var(--display); font-size: clamp(2rem, 4.2vw, 3.4rem); line-he
 /* ===== Services: nested arches with service icons on their legs ===== */
 .services .wrap { padding-block: 0; }
 .services-head { margin-bottom: clamp(20px, 3vh, 32px); }
-.services-head h2, .services-head h2 .script { color: #bca585; }
+.services-head h2 { color: #bca585; }
+.services-head h2 .script { color: inherit; }
+.services.has-motion .services-head h2 { color: #fff; }
+.services.has-motion .services-head h2.is-arrived { animation: servicesTitleColor .85s ease both; }
+@keyframes servicesTitleColor {
+  0%, 22% { color: #fff; }
+  100% { color: #bca585; }
+}
 .arch-box { position: relative; margin: 0 auto; }
 .arch-wrap { position: relative; width: 100%; aspect-ratio: 1 / .64; }
 .arch { position: absolute; bottom: 0; left: 0; right: 0; margin: 0 auto; aspect-ratio: 1 / .64;
@@ -216,7 +223,7 @@ h2 { font-family: var(--display); font-size: clamp(2rem, 4.2vw, 3.4rem); line-he
 .sec-desc { margin: 0; max-width: 32ch; line-height: 1.55; color: #5d5b45; animation: secFade .6s .15s both; }
 @keyframes secFade { from { opacity: 0; transform: translateY(10px); } }
 
-.sec-track { position: relative; height: min(46vh, 420px); }
+.sec-track { position: relative; height: min(46vh, 420px); touch-action: pan-y pinch-zoom; }
 .sec-card { --w: min(62vw, 840px); position: absolute; top: 50%; left: 50%; width: var(--w); height: 100%; margin: 0;
   translate: -50% -50%; border-radius: 22px; overflow: hidden; cursor: pointer; backface-visibility: hidden;
   box-shadow: 0 30px 60px -20px rgba(53, 52, 37, .45); background: #2c2b1f; }
@@ -484,11 +491,10 @@ img, video, svg image, canvas { -webkit-user-drag: none; user-select: none; -web
 .bey-sticky.is-early { position: fixed; left: 0; right: 0; top: 0; }
 .bey-stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 100% at 50% 55%, #fbfaf4 0%, #f2f0e5 80%); }
 .bey-stream { position: absolute; inset: 0; z-index: 1; }
-.bey-card { --d: .5; position: absolute; left: 0; top: 0; width: calc(15vw + var(--d) * 11vw); aspect-ratio: 1; padding: 0; margin: 0; border: 0;
+.bey-card { --d: .5; position: absolute; left: 0; top: 0; width: min(calc(15vw + var(--d) * 11vw), 56vh); aspect-ratio: 1080 / 1350; padding: 0; margin: 0; border: 0;
   border-radius: 14px; overflow: hidden; background: #e4ddca; cursor: pointer; visibility: hidden; will-change: transform, opacity;
   box-shadow: 0 26px 50px -20px rgba(53, 52, 37, .5); }
-.bey-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
-.bey-card:hover img { transform: scale(1.06); }
+.bey-card img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .bey-card:focus-visible { outline: 3px solid #8f7a5a; outline-offset: 3px; }
 .bey-ph { display: grid; place-items: center; color: #e9dcc2; font-family: var(--display); font-size: clamp(.8rem, 1.3vw, 1.1rem);
   background: radial-gradient(ellipse at 50% 30%, rgba(214, 186, 130, .45), transparent 60%), linear-gradient(160deg, #4a4733, #2a291d); }
@@ -507,7 +513,7 @@ html[lang=ar] .bey-sub { max-width: 24em; }
   .bey-copy { top: calc(84px + env(safe-area-inset-top, 0px)); translate: none; }
   .bey-title { font-size: clamp(2.5rem, 12.5vw, 3.4rem); }
   .bey-sub { margin: 12px 0 18px; font-size: .98rem; }
-  .bey-card { width: calc(36vw + var(--d) * 18vw); border-radius: 12px; }
+  .bey-card { width: min(calc(36vw + var(--d) * 18vw), 56vh); border-radius: 12px; }
 }
 
 /* sectors now follow the scene above instead of sliding over the door */
@@ -606,6 +612,10 @@ html[lang="ar"] .rs-card p { max-width: none; }
   background: linear-gradient(90deg, rgba(30, 29, 20, .6), rgba(30, 29, 20, 0) 55%), linear-gradient(0deg, rgba(30, 29, 20, .35), rgba(30, 29, 20, 0) 40%); }
 .sg-tag { position: absolute; inset-inline-start: 7%; top: 50%; translate: 0 -50%; color: #fff; }
 .sg-tag small { display: block; font-size: .85rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.sg-tag small .sg-label-script {
+  font-family: var(--script); font-size: clamp(1.65rem, 2.45vw, 2.25rem); font-weight: 400;
+  line-height: .85; letter-spacing: 0; text-transform: none; margin-inline-start: .12em;
+}
 .sg-tag b { display: block; margin-top: 10px; font-family: var(--display); font-size: clamp(2.6rem, 5.4vw, 5rem); letter-spacing: -.04em; line-height: 1; }
 .sg-ending { display: inline-block; white-space: nowrap; }
 .sg-think { font-family: var(--script); font-size: 1.3em; font-style: normal; font-weight: 400; line-height: .8; letter-spacing: 0; padding-inline: .05em; }
@@ -1456,7 +1466,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     <div class="sg-photo">
       <video class="sg-video" data-src="assets/strategy/strategy.mp4?v=2" poster="assets/strategy/strategy-first.webp" muted playsinline preload="none" aria-hidden="true"></video>
       <div class="sg-shade"></div>
-      <div class="sg-tag"><small>Our Strategy</small><b>How we <span class="sg-ending"><em class="sg-think">think</em> <span class="sg-question">?</span></span></b></div>
+      <div class="sg-tag"><small>Our <span class="sg-label-script">Strategy</span></small><b>How we <span class="sg-ending"><em class="sg-think">think</em> <span class="sg-question">?</span></span></b></div>
     </div>
     <div class="sg-text">
       <div class="sg-eyebrow">Our Strategy</div>
@@ -1822,12 +1832,11 @@ html[lang=ar] .stage-bottom { direction: rtl; }
 </script>
 
 <script>
-// Services: the arches rise out of the baseline one after another as you scroll,
-// then the service icons appear. Everything is tied to scroll position, so it reverses on scroll up.
+// Services: the arches and icons reveal together on phones and build with the scroll on larger screens.
 (() => {
   const sec = document.getElementById('services');
   if (!sec) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const phone = matchMedia('(max-width: 700px)');
   const shortPhone = matchMedia('(max-width: 700px) and (max-height: 575px)');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -1853,13 +1862,30 @@ html[lang=ar] .stage-bottom { direction: rtl; }
   });
   const head = sec.querySelector('.services-head');
   const eyebrow = head.querySelector('.eyebrow');
+  const door = parts[3][0], leaf = door.firstElementChild, archWrap = door.parentElement;
   eyebrow.classList.remove('fade', 'reveal-wait');
+  let shortStart = null, shortFrame = 0;
   function update() {
     const r = sec.getBoundingClientRect();
-    const still = reduce || shortPhone.matches;
-    const raw = still ? 1 : clamp(-r.top / (r.height - innerHeight), 0, 1);
-    const p = clamp(raw / .42, 0, 1);                  // build the arches
-    const q = still ? 1 : clamp((innerHeight - r.top) / innerHeight, 0, 1);   // 0→1 while the section scrolls in
+    const reduce = motion.matches, mobile = phone.matches, short = shortPhone.matches;
+    const flat = reduce || short;
+    const raw = flat ? 0 : clamp(-r.top / (r.height - innerHeight), 0, 1);
+    let p = reduce ? 1 : clamp(raw / .42, 0, 1);
+    const q = reduce ? 1 : clamp((innerHeight - r.top) / innerHeight, 0, 1);
+    const heading = head.getBoundingClientRect();
+    sec.classList.toggle('has-motion', !reduce);
+    h.classList.toggle('is-arrived', !reduce && heading.top < innerHeight * .92 && heading.bottom > 0);
+
+    // Short phones keep the section in the page flow and play its build as the arch comes into view.
+    if (reduce || !short || r.top >= innerHeight || r.bottom <= 0) shortStart = null;
+    if (!reduce && short && r.top < innerHeight && r.bottom > 0) {
+      const arch = archWrap.getBoundingClientRect();
+      if (shortStart === null && arch.top < innerHeight * .9 && arch.bottom > 0) shortStart = performance.now();
+      if (shortStart !== null) {
+        p = clamp((performance.now() - shortStart) / 840, 0, 1);
+        if (p < 1 && !shortFrame) shortFrame = requestAnimationFrame(() => { shortFrame = 0; update(); });
+      }
+    }
     letters.forEach((l, i) => {
       const up = seg(q, .3 + i * .035, .62 + i * .035);
       l.style.transform = `translateY(${(1 - up) * 110}%)`;
@@ -1871,18 +1897,18 @@ html[lang=ar] .stage-bottom { direction: rtl; }
       el.style.transform = `translateY(${(1 - seg(p, a, b)) * 101}%)`;
     });
     icons.forEach((el, i) => {
-      const a = .62 + rank[i] * .08, e = phone.matches ? 1 : seg(p, a, a + .14);
+      const a = mobile ? parts[i % 3][1] + .08 : .62 + rank[i] * .08;
+      const e = seg(p, a, a + (mobile ? .25 : .14));
       el.style.opacity = e;
-      el.style.transform = `translateY(${(1 - e) * 28}px)`;
+      el.style.transform = `translateY(${(1 - e) * (mobile ? 18 : 28)}px)`;
     });
     // door, in three beats like walking up to it:
     // 1) the title and icons step back while the arches come a little closer,
     // 2) the leaf swings open slowly on its left hinge in 3D and warm light spills out,
     // 3) the scene rushes toward the doorway and you pass through it.
-    const door = parts[3][0], leaf = door.firstElementChild, box = door.closest('.arch-box');
     const inOut = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    const near = still ? 0 : seg(raw, .42, .52);                         // 1
-    const swing = still ? 0 : inOut(clamp((raw - .46) / .15, 0, 1));    // 2: slow start, slow finish
+    const near = flat ? 0 : seg(raw, .42, .52);                         // 1
+    const swing = flat ? 0 : inOut(clamp((raw - .46) / .15, 0, 1));    // 2: slow start, slow finish
     leaf.style.transform = `perspective(${door.offsetWidth * 2.2}px) rotateY(${swing * 92}deg)`;
     leaf.style.filter = `brightness(${1 - swing * .45})`;
     leaf.style.opacity = swing > .93 ? Math.max(0, 1 - (swing - .93) / .07) : 1;
@@ -1891,9 +1917,8 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     // so the arches slide past you like a tunnel while the door opens
     const cx = door.offsetLeft + door.offsetWidth / 2, cy = door.offsetTop + door.offsetHeight * .55;
     const big = 1.8 * Math.max(innerWidth / door.offsetWidth, innerHeight / door.offsetHeight);
-    const cam = still ? 0 : clamp((raw - .45) / .25, 0, 1);            // .45 → .70
-    box.style.transform = '';
-    door.parentElement.style.overflow = cam > 0 ? 'visible' : '';   // arches are built by now; let them grow past the frame
+    const cam = flat ? 0 : clamp((raw - .45) / .25, 0, 1);            // .45 → .70
+    archWrap.style.overflow = cam > 0 ? 'visible' : '';   // arches are built by now; let them grow past the frame
     // [element, how late it starts moving, how big it ends]
     [[parts[2][0], 0, big * 1.12], [parts[1][0], .07, big * 1.06], [parts[0][0], .14, big], [door, .14, big]].forEach(([el, lag, end]) => {
       const k = clamp((cam - lag) / (1 - lag), 0, 1), e = k * k * (1.6 - .6 * k);   // slow start, then rushes
@@ -1907,6 +1932,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
   }
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
+  motion.addEventListener('change', update);
   update();
 })();
 </script>
@@ -1945,6 +1971,8 @@ const kaiaSectorKey = key => KAIA_SECTOR_ALIASES.get(key) ?? key;
   const sec = document.getElementById('sectors');
   if (!sec) return;
   const lang = window.SITE_LANG === 'ar' ? 1 : 0;
+  const direction = document.documentElement.dir === 'rtl' ? -1 : 1;
+  const track = sec.querySelector('.sec-track');
   const cards = [...sec.querySelectorAll('.sec-card')];
   const dots = [...sec.querySelectorAll('.dot')];
   const title = document.getElementById('secTitle'), desc = document.getElementById('secDesc');
@@ -1968,7 +1996,7 @@ const kaiaSectorKey = key => KAIA_SECTOR_ALIASES.get(key) ?? key;
       // the center card is full size; its neighbours tuck in behind it, smaller
       const x = a <= 1 ? a * 56 : 56 + (a - 1) * 34;                  // % of card width
       const sc = 1 - Math.min(a, 2) * .17;
-      c.style.transform = `translateX(${s * x}%) scale(${sc})`;
+      c.style.transform = `translateX(${direction * s * x}%) scale(${sc})`;
       c.style.zIndex = 100 - Math.round(a * 10);
       c.style.opacity = clamp(2.6 - a, 0, 1);
       c.style.filter = a < .02 ? 'none' : `brightness(${1 - Math.min(a, 1.5) * .18})`;
@@ -1985,6 +2013,28 @@ const kaiaSectorKey = key => KAIA_SECTOR_ALIASES.get(key) ?? key;
   }
   document.getElementById('secPrev').addEventListener('click', () => goTo(shown - 1));
   document.getElementById('secNext').addEventListener('click', () => goTo(shown + 1));
+  let touch = null, suppressClick = false;
+  track.addEventListener('pointerdown', e => {
+    suppressClick = false;
+    touch = e.pointerType === 'touch' && e.isPrimary ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
+  });
+  track.addEventListener('pointercancel', e => {
+    if (e.pointerId === touch?.id) touch = null;
+  });
+  track.addEventListener('pointerup', e => {
+    if (e.pointerId !== touch?.id) return;
+    const dx = e.clientX - touch.x, dy = e.clientY - touch.y;
+    touch = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+    suppressClick = true;
+    goTo(shown - Math.sign(dx) * direction);
+  });
+  track.addEventListener('click', e => {
+    if (!suppressClick || e.detail === 0) return;
+    suppressClick = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
   dots.forEach((d, k) => {
     d.setAttribute('aria-label', KAIA_SECTORS[k].label[lang]);
     d.addEventListener('click', () => goTo(k));
@@ -3517,9 +3567,10 @@ return {};
 
   // one picture per brand, taking turns between sectors so the stream is varied
   const IMG = /\.(jpe?g|png|webp)$/i;
+  const previewCovers = { allure: 'assets/work/allure/social-2.jpg' };
   const bySec = {};
   C.forEach(c => {
-    const src = IMG.test(c.cover || '') ? c.cover : ((c.items || []).find(i => IMG.test(i.src)) || {}).src;
+    const src = previewCovers[c.id] || (IMG.test(c.cover || '') ? c.cover : (c.items || []).find(i => IMG.test(i.src))?.src);
     const key = kaiaSectorKey(c.sector);
     if (src) (bySec[key] = bySec[key] || []).push({ id: c.id, name: c.name, src });
   });
@@ -3550,7 +3601,7 @@ return {};
     el.style.zIndex = 1 + Math.round(depth * 10);
     stream.appendChild(el);
     return { el, depth, lane: rnd(i + 1, 2) * 2 - 1, rot: (rnd(i + 1, 3) * 2 - 1) * 7,
-             start: .03 + i / N * .74, dur: .36 - depth * .1, vis: false, w: 0 };
+             start: .03 + i / N * .74, dur: .36 - depth * .1, vis: false, w: 0, h: 0 };
   });
 
   // load the pictures once the visitor is on the services section, so they are ready when the door opens
@@ -3565,7 +3616,7 @@ return {};
   const ins = [...sec.querySelectorAll('.bey-in')];
   let copyBottom = 0;
   function measure() {
-    cards.forEach(c => { c.w = c.el.offsetWidth; });
+    cards.forEach(c => { c.w = c.el.offsetWidth; c.h = c.el.offsetHeight; });
     copyBottom = copy.offsetTop + copy.offsetHeight;
   }
 
@@ -3588,12 +3639,12 @@ return {};
       if (!c.vis) { c.el.style.visibility = 'visible'; c.vis = true; }
       let x = (x0 + (x1 - x0) * u + c.lane * spread) * vw;
       if (RTL) x = vw - x - c.w;
-      const y = (1.06 - 1.8 * u) * vh;
+      const y = (1.06 - 1.3 * u) * vh - c.h * u;
       const s = .84 + .24 * u;
       c.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(c.rot * (1 - u * .7)).toFixed(2)}deg) scale(${s.toFixed(3)})`;
       let o = clamp(u / .06, 0, 1);
       // phones: pieces dissolve before they pass under the heading, so it stays readable
-      if (phone) o *= clamp((y + c.w * .35 - copyBottom) / (vh * .12), 0, 1);
+      if (phone) o *= clamp((y - copyBottom) / (vh * .12), 0, 1);
       c.el.style.opacity = o.toFixed(3);
     });
   }
