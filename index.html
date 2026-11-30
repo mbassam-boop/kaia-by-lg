@@ -43,6 +43,7 @@
 @font-face { font-family: "KAIA Century"; src: url("assets/fonts/CenturyGothic.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "KAIA Century"; src: url("assets/fonts/CenturyGothic-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "KAIA Script"; src: url("assets/fonts/Chandrawinata-Italic.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Allura"; src: url("assets/fonts/Allura-Speak.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "GE SS Two"; src: url("assets/fonts/GESSTwo-Light.otf") format("opentype"); font-weight: 300; font-display: swap; }
 @font-face { font-family: "GE SS Two"; src: url("assets/fonts/GESSTwo-Medium.otf") format("opentype"); font-weight: 400 600; font-display: swap; }
 @font-face { font-family: "GE SS Two"; src: url("assets/fonts/GESSTwo-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
@@ -546,9 +547,9 @@ html[lang=ar] .bey-sub { max-width: 24em; }
 .rs-title em { font-style: normal; color: #705b3d; }
 html[lang="en"] .rs-title { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .34em .23em; }
 html[lang="en"] .rs-title em {
-  font-family: var(--script); font-size: 1.3em; font-weight: 400; line-height: .8; letter-spacing: 0;
+  font-family: "Allura", var(--script); font-size: 1.3em; font-weight: 400; line-height: .8; letter-spacing: 0;
 }
-html[lang="en"] .rs-title .rw:has(em) { padding: .3em .14em .26em; margin: -.3em -.14em -.26em; }
+html[lang="en"] .rs-title .rw:has(em) { padding: .3em .22em .26em; margin: -.3em -.22em -.26em; }
 .rs-lead { margin: 14px auto 0; max-width: 50ch; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.5; color: #6b6955; }
 .rs-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 1.8vw, 26px); margin-top: clamp(44px, 7vh, 70px); max-width: 1560px; margin-inline: auto; }
 .rs-card { opacity: 0; transform: translateY(40px); transition: opacity .8s, transform .9s cubic-bezier(.2, .75, .2, 1); }
