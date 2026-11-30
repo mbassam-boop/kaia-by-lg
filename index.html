@@ -156,6 +156,7 @@ h2 { font-family: var(--display); font-size: clamp(2rem, 4.2vw, 3.4rem); line-he
 /* ===== Services: nested arches with service icons on their legs ===== */
 .services .wrap { padding-block: 0; }
 .services-head { margin-bottom: 56px; }
+.services-head h2, .services-head h2 .script { color: #bca585; }
 .arch-box { position: relative; max-width: 1050px; margin: 0 auto; }
 .arch-wrap { position: relative; width: 100%; aspect-ratio: 1 / .64; }
 .arch { position: absolute; bottom: 0; left: 0; right: 0; margin: 0 auto; aspect-ratio: 1 / .64;
@@ -521,7 +522,7 @@ html[lang=ar] .bey-sub { max-width: 24em; }
 .leaf { background: #cec7b4; box-shadow: inset 0 0 0 1px rgba(53, 52, 37, .22); }
 
 /* story step titles: a second line in the regular font, bold ("Our Creativity" / "Is Our Difference") */
-.steps h3 { flex-wrap: wrap; row-gap: 0; }
+.steps h3 { flex-wrap: wrap; row-gap: 0; color: #bca585; }
 .steps h3 .h3-sub { flex-basis: 100%; font-family: var(--display); font-weight: 700; font-size: .6em; letter-spacing: -.02em; line-height: 1.15; margin-top: 4px; }
 
 /* ===== Results: three moving cards side by side (light, after the sectors) ===== */
@@ -529,8 +530,7 @@ html[lang=ar] .bey-sub { max-width: 24em; }
 .rs-head { text-align: center; }
 .rs-eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .16em; color: #8f7a5a; text-transform: uppercase; }
 .rs-title { font-family: var(--display); font-size: clamp(2.5rem, 5.4vw, 5rem); line-height: 1; letter-spacing: -.045em; margin: 12px auto 0; font-weight: 700; max-width: none; color: var(--ink); }
-.rs-title em { font-family: var(--script); font-style: normal; font-weight: 400; color: #8f7a5a; font-size: 1.3em; letter-spacing: 0; }
-html[lang="ar"] .rs-title em { font-family: inherit; font-size: inherit; }
+.rs-title em { font-style: normal; color: #705b3d; }
 .rs-lead { margin: 14px auto 0; max-width: 50ch; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.5; color: #6b6955; }
 .rs-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 1.8vw, 26px); margin-top: clamp(44px, 7vh, 70px); max-width: 1560px; margin-inline: auto; }
 .rs-card { opacity: 0; transform: translateY(40px); transition: opacity .8s, transform .9s cubic-bezier(.2, .75, .2, 1); }
@@ -600,7 +600,7 @@ html[lang="ar"] .rs-card p { max-width: none; }
 .sg-tag { position: absolute; inset-inline-start: 7%; top: 50%; translate: 0 -50%; color: #fff; }
 .sg-tag small { display: block; font-size: .85rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 .sg-tag b { display: block; margin-top: 10px; font-family: var(--display); font-size: clamp(2.6rem, 5.4vw, 5rem); letter-spacing: -.04em; line-height: 1; }
-.sg-tag b em { font-family: var(--script); font-weight: 400; font-style: normal; letter-spacing: 0; font-size: 1.3em; }
+.sg-tag b em { font-style: normal; color: #bca585; }
 .sg-text { position: absolute; z-index: 1; opacity: 0; }
 .sg-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: .8rem; font-weight: 700; letter-spacing: .18em; color: #8f7a5a; text-transform: uppercase; }
 .sg-eyebrow::before { content: ""; width: 36px; height: 1px; background: #bca585; }
@@ -610,7 +610,6 @@ html[lang="ar"] .rs-card p { max-width: none; }
 .sg-line .w.gold { font-family: var(--script); font-weight: 400; letter-spacing: 0; font-size: 1.35em; line-height: .8; }
 .sg-line .w.gold.on { color: #a8875a; }
 html[lang="ar"] .sg-line .w.gold { font-family: inherit; font-size: inherit; font-weight: 700; }
-html[lang="ar"] .sg-tag b em { font-family: inherit; font-size: inherit; }
 .sg-steps { margin-top: 40px; display: flex; opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s; }
 .sg-steps.on { opacity: 1; transform: none; }
 .sg-steps div { flex: 1; padding-inline-end: 22px; }
@@ -667,7 +666,7 @@ html.menu-open nav[data-boot-block] .logo .logo-olive { display: none !important
 /* one type scale: every big section title the same size, script accents the same proportion */
 :root { --title-xl: clamp(2.4rem, 5vw, 4.4rem); }
 .services-head h2, .sec-title, .bey-title, .rs-title, .ct-title, .sg-tag b { font-size: var(--title-xl); line-height: 1; letter-spacing: -.04em; }
-.services-head h2 .script, .bey-title .script, .rs-title em, .ct-title em, .sg-tag b em { font-size: 1.3em; letter-spacing: 0; }
+.services-head h2 .script, .bey-title .script, .ct-title em { font-size: 1.3em; letter-spacing: 0; }
 
 /* "Step Into Our ___": the script word changes every few seconds */
 .bey-rot { display: inline-block; position: relative; vertical-align: baseline; }
@@ -819,9 +818,9 @@ html.nav-tucked .burger { translate: 0 calc(-100% - 30px); opacity: 0; pointer-e
 /* ===== Contact: rises over the FAQ like a card, then three screens slide sideways as you scroll ===== */
 .cx { padding: 0 !important; margin-top: -44px; border-radius: 40px 40px 0 0; overflow: clip; z-index: 4; box-shadow: 0 -30px 60px -24px rgba(0, 0, 0, .3); }
 .cx-pin { position: relative; height: 380vh; }
-.cx-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.cx-stage { position: sticky; top: 0; height: 100vh; overflow: clip; }
 .cx-track { display: flex; width: 300%; height: 100%; will-change: transform; }
-.cx-panel { position: relative; flex: 0 0 calc(100% / 3); height: 100%; overflow: hidden; background: #2b2a1e; }
+.cx-panel { position: relative; flex: 0 0 calc(100% / 3); height: 100%; overflow: clip; background: #2b2a1e; }
 .cx-call { isolation: isolate; background: #262318; }
 .cx-call-image {
   position: absolute; inset: 0; display: block; width: 100%; height: 100%;
@@ -850,8 +849,6 @@ html[lang="ar"] .cx-h em { font-family: inherit; font-size: inherit; display: in
   border-bottom: 1px solid rgba(188, 165, 133, .55); padding-bottom: 4px; unicode-bidi: isolate; transition: color .25s, border-color .25s; }
 .cx-num:hover { color: #d9c9ac; border-color: #d9c9ac; }
 html[lang="ar"] .cx-num { font-family: "KAIA Century", "Century Gothic", "Segoe UI", sans-serif; }
-.cx-thanks::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 45%; background: linear-gradient(180deg, rgba(31, 30, 21, .55), transparent); pointer-events: none; }
-.cx-thanks-copy { z-index: 1; }
 .cx-place { margin: 20px 0 0; display: grid; gap: 6px; font-size: 1.05rem; line-height: 1.55; color: rgba(243, 240, 230, .82); max-width: 34ch; }
 .cx-place b { font-family: var(--display); font-size: clamp(1.3rem, 2.2vw, 1.8rem); color: #f3f0e6; letter-spacing: -.01em; }
 .cx-lead { margin: 18px 0 0; font-size: 1.02rem; line-height: 1.6; color: rgba(243, 240, 230, .78); max-width: 32ch; }
@@ -865,15 +862,6 @@ html[dir="rtl"] .cx-btn span { transform: scaleX(-1); }
 /* screen 3: the form on olive with a soft gold glow */
 .cx-p3 { background: #353425; }
 .cx-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 78% 50%, rgba(188, 165, 133, .22), transparent 70%), radial-gradient(ellipse 40% 50% at 10% 90%, rgba(159, 173, 148, .14), transparent 70%); }
-.cx-p3 .ct-form { position: absolute; inset-inline-end: clamp(24px, 7vw, 120px); top: 50%; translate: 0 -50%; width: min(560px, 46vw); opacity: var(--a, 1); }
-.cx-p3 .cx-copy { max-width: min(400px, 34vw); }
-/* after sending: the THANK YOU typewriter fills the screen */
-.cx-thanks { position: absolute; inset: 0; z-index: 3; opacity: 0; visibility: hidden; transition: opacity .8s, visibility 0s .8s; }
-.cx-thanks.on { opacity: 1; visibility: visible; transition: opacity .8s, visibility 0s; }
-.cx-thanks img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 2.4s cubic-bezier(.2, .75, .2, 1); }
-.cx-thanks.on img { transform: none; }
-.cx-thanks-copy { position: absolute; inset-inline-start: clamp(24px, 7vw, 120px); top: clamp(90px, 16vh, 150px); max-width: 24ch; color: #f3f0e6; }
-.cx-thanks-copy p { margin: 0 0 18px; font-size: 1.1rem; line-height: 1.55; text-shadow: 0 2px 18px rgba(0, 0, 0, .5); }
 /* where you are: three short lines at the bottom */
 .cx-steps { position: absolute; z-index: 4; inset-inline-start: clamp(24px, 7vw, 120px); bottom: clamp(22px, 4vh, 36px); display: flex; gap: 8px; }
 .cx-steps i { width: 38px; height: 3px; border-radius: 3px; background: rgba(243, 240, 230, .22); position: relative; overflow: hidden; }
@@ -889,17 +877,6 @@ html[dir="rtl"] .cx-steps i::after { transform-origin: right; }
   .cx-h { font-size: clamp(2.5rem, 12vw, 3.4rem); }
   .cx-call .cx-num { margin-top: 14px; }
   .cx-call .cx-btns { margin-top: 16px; }
-  .cx-p3 .cx-copy { top: calc(70px + env(safe-area-inset-top, 0px)); bottom: auto; max-width: none; }
-  .cx-p3 .cx-h { font-size: 2.2rem; } .cx-p3 .cx-h em { display: inline; font-size: 1.15em; }
-  .cx-p3 .cx-lead { display: none; }
-  .cx-p3 .ct-form { inset-inline: 14px; width: auto; top: calc(150px + env(safe-area-inset-top, 0px)); translate: none; padding: 16px; gap: 10px; }
-  .cx-p3 .ct-row { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .cx-p3 .ct-form label > span { font-size: .64rem; letter-spacing: .06em; }
-  .cx-p3 .ct-form input, .cx-p3 .ct-form select, .cx-p3 .ct-form textarea { padding: 10px 11px; font-size: 16px; }
-  .cx-p3 .ct-form textarea { min-height: 70px; }
-  .cx-thanks img { object-position: 50% 50%; }
-  .cx-thanks-copy { inset-inline: 22px; top: calc(76px + env(safe-area-inset-top, 0px)); max-width: none; }
-  .cx-thanks img { object-position: 52% 50%; }
   .cx-steps { inset-inline-start: 22px; bottom: 30px; }
 }
 /* short screens, or motion turned off: the three screens simply stack */
@@ -907,8 +884,7 @@ html[dir="rtl"] .cx-steps i::after { transform-origin: right; }
 .cx.flat .cx-stage { position: static; height: auto; }
 .cx.flat .cx-track { flex-direction: column; width: 100%; transform: none !important; }
 .cx.flat .cx-panel { flex: none; height: auto; min-height: 92vh; }
-.cx.flat .cx-p3 { min-height: 0; padding: 60px 0; display: grid; gap: 24px; }
-.cx.flat .cx-p3 .cx-copy, .cx.flat .cx-p3 .ct-form { position: relative; inset: auto; top: auto; translate: none; width: auto; max-width: none; margin-inline: 18px; }
+.cx.flat .cx-p3 { min-height: 0; }
 .cx.flat .cx-copy > *, .cx.flat .ct-form { opacity: 1 !important; transform: none !important; }
 .cx.flat .cx-steps { display: none; }
 
@@ -960,17 +936,27 @@ html[dir="rtl"] .cx-map-go { transform: scaleX(-1); } html[dir="rtl"] .cx-map:ho
 .cx-tw img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .cx-tw::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #353425 0%, rgba(53, 52, 37, .6) 20%, rgba(53, 52, 37, 0) 46%); }
 html[dir="rtl"] .cx-tw::after { background: linear-gradient(270deg, #353425 0%, rgba(53, 52, 37, .6) 20%, rgba(53, 52, 37, 0) 46%); }
-.cx-p3 .cx-copy { top: clamp(64px, 11vh, 110px); translate: none; max-width: min(520px, 42vw); }
-.cx-p3 .cx-h { font-size: clamp(2.2rem, 4.2vw, 3.8rem); }
-.cx-p3 .cx-h em { display: inline; font-size: 1.15em; }
-.cx-p3 .cx-lead { display: none; }
-.cx-p3 .ct-form { inset-inline-start: clamp(24px, 7vw, 120px); inset-inline-end: auto; top: auto; bottom: clamp(60px, 10vh, 96px); translate: none; width: min(520px, 40vw); padding: clamp(18px, 2vw, 26px); gap: 12px; }
-.cx-p3 .ct-form textarea { min-height: 76px; }
-/* after sending: the form makes way for a short thank-you card in the same spot */
-.cx-thanks { inset: auto; inset-inline-start: clamp(24px, 7vw, 120px); bottom: clamp(60px, 10vh, 96px); width: min(520px, 40vw); background: #f2f0e5; color: #353425; border-radius: 22px; padding: 28px; }
-.cx-thanks::after { display: none; }
-.cx-thanks-copy { position: static; max-width: none; color: inherit; }
-.cx-thanks-copy p { text-shadow: none; font-family: var(--display); font-size: 1.25rem; font-weight: 600; }
+.cx-write {
+  position: relative; box-sizing: border-box; height: 100%; width: min(520px, 40%);
+  margin-inline-start: clamp(24px, 7vw, 120px); padding-block: clamp(52px, 8vh, 72px);
+  display: grid; grid-template-rows: minmax(min-content, 1fr) auto minmax(0, 1fr);
+  gap: clamp(12px, 2.5vh, 24px);
+}
+.cx-write .cx-copy { position: static; translate: none; max-width: none; align-self: end; }
+.cx-write .cx-h { font-size: clamp(2.2rem, 4.2vw, 3.8rem); }
+.cx-write .cx-h em { display: inline; font-size: 1.15em; }
+.cx-write .ct-form { grid-area: 2 / 1; opacity: var(--a, 1); padding: clamp(18px, 2vw, 26px); gap: 12px; }
+.cx-write .ct-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cx-write .ct-form textarea { min-height: 76px; }
+.cx.flat .cx-write { height: auto; grid-template-rows: auto auto; padding-block: 60px; }
+/* The confirmation shares the form's position. */
+.cx-thanks {
+  grid-area: 2 / 1; align-self: center; z-index: 3; opacity: 0; visibility: hidden;
+  background: #f2f0e5; color: #353425; border-radius: 22px; padding: 28px;
+  transition: opacity .8s, visibility 0s .8s;
+}
+.cx-thanks.on { opacity: 1; visibility: visible; transition: opacity .8s, visibility 0s; }
+.cx-thanks-copy p { margin: 0 0 18px; line-height: 1.55; font-family: var(--display); font-size: 1.25rem; font-weight: 600; }
 .cx-thanks .cx-btn { background: #353425; color: #f2f0e5; border-color: #353425; }
 .cx-p3.sent .ct-form { opacity: 0 !important; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
 /* rising card: no overlap trick needed any more, the FAQ holds still underneath */
@@ -981,9 +967,23 @@ html[dir="rtl"] .cx-tw::after { background: linear-gradient(270deg, #353425 0%, 
   .cx-map { margin-top: 22px; }
   .cx-tw { inset: 0 0 auto 0; width: 100%; height: 44%; }
   .cx-tw::after, html[dir="rtl"] .cx-tw::after { background: linear-gradient(0deg, #353425 0%, rgba(53, 52, 37, .5) 26%, rgba(53, 52, 37, 0) 55%); }
-  .cx-p3 .cx-copy { top: auto; bottom: calc(14px + 360px + 70px); inset-inline: 22px; max-width: none; }
-  .cx-p3 .cx-h { font-size: 2rem; }
-  .cx-p3 .ct-form, .cx-thanks { inset-inline: 14px; width: auto; bottom: 64px; }
+  .cx-write {
+    width: auto; margin-inline: 14px; grid-template-rows: minmax(min-content, 1fr) auto;
+    padding-block: 64px;
+  }
+  .cx-write .cx-copy { margin-inline: 8px; }
+  .cx-write .cx-h { font-size: 2rem; }
+  .cx-write .ct-form { padding: 16px; gap: 10px; }
+  .cx-write .ct-row { gap: 10px; }
+  .cx-write .ct-form label > span { font-size: .64rem; letter-spacing: .06em; }
+  .cx-write .ct-form input, .cx-write .ct-form select, .cx-write .ct-form textarea { padding: 10px 11px; font-size: 16px; }
+  .cx-write .ct-form select { padding-inline-end: 28px; }
+}
+@media (max-height: 680px) {
+  .cx-write .cx-h { font-size: 2rem; margin-top: 8px; }
+  .cx-write .ct-form { padding-block: 14px; gap: 9px; }
+  .cx-write .ct-form input, .cx-write .ct-form select, .cx-write .ct-form textarea { padding-block: 8px; }
+  .cx-write .ct-actions { margin-top: 6px; gap: 8px; }
 }
 
 /* sector cards with a real piece of work behind them */
@@ -1198,7 +1198,6 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     padding-block: calc(68px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-bottom, 0px));
   }
   .services-head { margin-bottom: clamp(24px, 5svh, 42px); }
-  .services-head h2 { --services-title-color: #fff; color: var(--services-title-color); }
   .services .arch-box {
     width: min(100%, 36rem); display: grid; align-items: center;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr);
@@ -1442,7 +1441,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     <div class="sg-photo">
       <video class="sg-video" data-src="assets/strategy/strategy.mp4?v=2" poster="assets/strategy/strategy-first.webp" muted playsinline preload="none" aria-hidden="true"></video>
       <div class="sg-shade"></div>
-      <div class="sg-tag"><small>Our Strategy</small><b>How We <em>Think</em></b></div>
+      <div class="sg-tag"><small>Our Strategy</small><b>How we <em>?</em></b></div>
     </div>
     <div class="sg-text">
       <div class="sg-eyebrow">Our Strategy</div>
@@ -1545,33 +1544,34 @@ html[lang=ar] .stage-bottom { direction: rtl; }
         <article class="cx-panel cx-p3" aria-label="Send us a message">
           <div class="cx-glow"></div>
           <div class="cx-tw"><img src="assets/contact/thanks.webp" alt="" loading="lazy"></div>
-          <div class="cx-copy">
-            <div class="cx-eyebrow" data-ar="راسلنا">Write to us</div>
-            <h2 class="cx-h" data-ar="قل <em>أهلاً</em>">Say <em>Hello</em></h2>
-            <p class="cx-lead" data-ar="احكِ لنا عن علامتك وما تحتاجه، والباقي علينا.">Tell us about your brand and what you need. We'll take it from there.</p>
-          </div>
-    <form class="ct-form" id="ctForm" novalidate>
-      <div class="ct-row">
-        <label><span>Your name</span><input name="name" type="text" autocomplete="name" required></label>
-        <label><span>Company name</span><input name="company" type="text" autocomplete="organization"></label>
-      </div>
-      <div class="ct-row">
-        <label><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-        <label><span>What do you need?</span>
-          <select name="need" required>
-            <option value="" selected disabled>Choose a service</option>
-            <option>Marketing</option><option>Web Development</option><option>SEO Optimization</option>
-            <option>Video Production</option><option>Design and Branding</option><option>Influencer Marketing</option><option>Something else</option>
-          </select>
-        </label>
-      </div>
-      <label><span>Your message</span><textarea name="message" rows="3"></textarea></label>
-      <div class="ct-actions"><button type="submit" class="ct-send">Send message <span aria-hidden="true">&rarr;</span></button><p class="ct-note" id="ctNote" role="status" aria-live="polite"></p></div>
-    </form>
-          <div class="cx-thanks" id="cxThanks" aria-hidden="true">
-            <div class="cx-thanks-copy">
-              <p data-ar="رسالتك في طريقها إلينا. سنعود إليك قريباً.">Your message is on its way. We'll get back to you soon.</p>
-              <button type="button" class="cx-btn" id="cxAgain" data-ar="أرسل رسالة أخرى">Send another message</button>
+          <div class="cx-write">
+            <div class="cx-copy">
+              <div class="cx-eyebrow" data-ar="راسلنا">Write to us</div>
+              <h2 class="cx-h" data-ar="قل <em>أهلاً</em>">Say <em>Hello</em></h2>
+            </div>
+            <form class="ct-form" id="ctForm" novalidate>
+              <div class="ct-row">
+                <label><span>Your name</span><input name="name" type="text" autocomplete="name" required></label>
+                <label><span>Company name</span><input name="company" type="text" autocomplete="organization"></label>
+              </div>
+              <div class="ct-row">
+                <label><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+                <label><span>What do you need?</span>
+                  <select name="need" required>
+                    <option value="" selected disabled>Choose a service</option>
+                    <option>Marketing</option><option>Web Development</option><option>SEO Optimization</option>
+                    <option>Video Production</option><option>Design and Branding</option><option>Influencer Marketing</option><option>Something else</option>
+                  </select>
+                </label>
+              </div>
+              <label><span>Your message</span><textarea name="message" rows="3"></textarea></label>
+              <div class="ct-actions"><button type="submit" class="ct-send">Send message <span aria-hidden="true">&rarr;</span></button><p class="ct-note" id="ctNote" role="status" aria-live="polite"></p></div>
+            </form>
+            <div class="cx-thanks" id="cxThanks" aria-hidden="true">
+              <div class="cx-thanks-copy">
+                <p data-ar="رسالتك في طريقها إلينا. سنعود إليك قريباً.">Your message is on its way. We'll get back to you soon.</p>
+                <button type="button" class="cx-btn" id="cxAgain" data-ar="أرسل رسالة أخرى">Send another message</button>
+              </div>
             </div>
           </div>
         </article>
@@ -1822,8 +1822,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     .map(([s, a, b]) => [sec.querySelector(s), a, b]);
   const icons = [...sec.querySelectorAll('.svc')];
   const rank = [0, 1, 2, 2, 1, 0];          // outer pair first, then middle, then inner
-  // heading: split into letters; each letter rises as the section comes in,
-  // then fills from pale to full color while the arches build
+  // The heading letters rise as the section comes in.
   const h = sec.querySelector('.services-head h2');
   const label = h.textContent.trim();
   h.textContent = '';
@@ -1845,12 +1844,9 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     const raw = still ? 1 : clamp(-r.top / (r.height - innerHeight), 0, 1);
     const p = clamp(raw / .42, 0, 1);                  // build the arches
     const q = still ? 1 : clamp((innerHeight - r.top) / innerHeight, 0, 1);   // 0→1 while the section scrolls in
-    const n = letters.length;
     letters.forEach((l, i) => {
       const up = seg(q, .3 + i * .035, .62 + i * .035);
-      const fill = seg(p, i / n * .4, i / n * .4 + .1);
       l.style.transform = `translateY(${(1 - up) * 110}%)`;
-      l.style.color = `var(--services-title-color, color-mix(in srgb, var(--fg) ${Math.round(fill * 100)}%, var(--faint)))`;
     });
     const eb = seg(q, .2, .5);
     eyebrow.style.opacity = eb;
@@ -3650,7 +3646,7 @@ return {};
   const smooth = t => t * t * (3 - 2 * t);
   if (AR) {
     tag.querySelector('small').textContent = 'استراتيجيتنا';
-    tag.querySelector('b').innerHTML = 'كيف <em>نفكّر</em>';
+    tag.querySelector('b').innerHTML = 'كيف<em>؟</em>';
   }
   const sentence = AR
     ? 'نحن لا نصمّم فقط. ندرس جمهورك، ونصيغ فكرة واضحة، ونحوّلها إلى عمل *يُنمّي* علامتك.'
@@ -3791,8 +3787,11 @@ return {};
   // keyboard: tabbing into a screen brings it into view
   panels.forEach((pn, i) => pn.addEventListener('focusin', () => {
     if (flat) return;
-    const top = pin.getBoundingClientRect().top + scrollY, want = top + STOPS[i] * (pin.offsetHeight - innerHeight);
-    if (Math.abs(scrollY - want) > innerHeight * .2) scrollTo({ top: want, behavior: 'auto' });
+    const r = pin.getBoundingClientRect(), distance = r.height - innerHeight;
+    const shown = posAt(clamp(-r.top / distance, 0, 1));
+    if (Math.abs(shown - i) > .001) {
+      scrollTo({ top: scrollY + r.top + STOPS[i] * distance, behavior: 'instant' });
+    }
   }));
 
   // ---- the form ----
