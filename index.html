@@ -1,4 +1,5 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="KAIA by L&amp;G is a creative marketing agency: marketing, web development, SEO, video production, design and branding, and influencer marketing.">
@@ -989,6 +990,7 @@ html[dir="rtl"] .cx-tw::after { background: linear-gradient(270deg, #353425 0%, 
 .sec-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ph.on-img { background: linear-gradient(to top, rgba(30, 29, 20, .72), rgba(30, 29, 20, 0) 38%); place-content: end start; justify-items: start;
   padding: clamp(16px, 3vw, 32px); gap: 8px; }
+.sec-card.is-center .ph.on-img { grid-template-columns: minmax(0, 1fr); padding-inline-end: clamp(126px, 12vw, 180px); }
 .ph.on-img svg { width: clamp(28px, 3vw, 40px); filter: none; }
 .ph-medical { background: radial-gradient(ellipse at 50% 30%, rgba(190, 200, 170, .4), transparent 60%), linear-gradient(160deg, #3d4535, #22271d); }
 
@@ -1184,6 +1186,8 @@ html[lang=ar] .stage-bottom { direction: rtl; }
   .sec-card { --w: 78vw; }
   .sec-track { height: 34vh; }
   .sec-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .sec-head > * { max-inline-size: 100%; }
+  .sec-title { font-size: clamp(1.65rem, 7.2vw, 2.4rem); }
   .arrow-btn { width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .sec-title .w > span, .sec-desc { animation: none; } }
@@ -1386,45 +1390,46 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     <div class="sec-head">
       <div>
         <div class="sec-eyebrow">Sectors we work in</div>
-        <h2 class="sec-title" id="secTitle" aria-live="polite">Food &amp; Beverage</h2>
+        <h2 class="sec-title" id="secTitle" aria-live="polite">FOOD &amp; BEVERAGE</h2>
       </div>
       <p class="sec-desc" id="secDesc">Brands that look as good as they taste, from menus to packaging.</p>
     </div>
     <div class="sec-track" id="secTrack">
         <figure class="sec-card" aria-label="View work" data-i="0">
           <span class="sec-cta" aria-hidden="true">View work &rarr;</span>
-          <!-- replace this placeholder with: <img src="images/food.jpg" alt="Food &amp; Beverage"> -->
-          <div class="ph ph-food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3"/></svg><span>Food &amp; Beverage</span></div>
+          <div class="ph ph-food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3"/></svg><span>FOOD &amp; BEVERAGE</span></div>
         </figure>
         <figure class="sec-card" aria-label="View work" data-i="1">
           <span class="sec-cta" aria-hidden="true">View work &rarr;</span>
-          <!-- replace this placeholder with: <img src="images/beauty.jpg" alt="Beauty"> -->
-          <div class="ph ph-beauty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="11" width="7" height="10" rx="1.2"/><path d="M9.5 11V7.5l4-3.5v7"/><path d="M8.5 15h7"/></svg><span>Beauty</span></div>
+          <div class="ph ph-medical"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M12 9v5M9.5 11.5h5"/></svg><span>MEDICAL &amp; HEALTHCARE</span></div>
         </figure>
         <figure class="sec-card" aria-label="View work" data-i="2">
           <span class="sec-cta" aria-hidden="true">View work &rarr;</span>
-          <!-- replace this placeholder with: <img src="images/education.jpg" alt="Education"> -->
-          <div class="ph ph-education"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.5c2.8 2.2 8.2 2.2 11 0v-4.5"/><path d="M21.5 9.5v5"/></svg><span>Education</span></div>
+          <div class="ph ph-beauty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="11" width="7" height="10" rx="1.2"/><path d="M9.5 11V7.5l4-3.5v7"/><path d="M8.5 15h7"/></svg><span>BEAUTY &amp; LIFESTYLE</span></div>
         </figure>
         <figure class="sec-card" aria-label="View work" data-i="3">
           <span class="sec-cta" aria-hidden="true">View work &rarr;</span>
-          <!-- replace this placeholder with: <img src="images/industrial.jpg" alt="Industrial"> -->
-          <div class="ph ph-industrial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></svg><span>Industrial</span></div>
+          <div class="ph ph-hospitality"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5h16"/><path d="M5.5 17.5a6.5 6.5 0 0 1 13 0"/><path d="M12 8.5V6.5M10.5 6.5h3"/><path d="M3 20h18"/></svg><span>SERVICE &amp; TRAVEL INDUSTRIES</span></div>
         </figure>
         <figure class="sec-card" aria-label="View work" data-i="4">
           <span class="sec-cta" aria-hidden="true">View work &rarr;</span>
-          <!-- replace this placeholder with: <img src="images/hospitality.jpg" alt="Hospitality"> -->
-          <div class="ph ph-hospitality"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5h16"/><path d="M5.5 17.5a6.5 6.5 0 0 1 13 0"/><path d="M12 8.5V6.5M10.5 6.5h3"/><path d="M3 20h18"/></svg><span>Hospitality</span></div>
+          <div class="ph ph-education"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.5c2.8 2.2 8.2 2.2 11 0v-4.5"/><path d="M21.5 9.5v5"/></svg><span>EDUCATION &amp; TRAINING</span></div>
         </figure>
         <figure class="sec-card" aria-label="View work" data-i="5">
           <span class="sec-cta" aria-hidden="true">View work &rarr;</span>
-          <!-- replace this placeholder with: <img src="images/medical.jpg" alt="Medical"> -->
-          <div class="ph ph-medical"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M12 9v5M9.5 11.5h5"/></svg><span>Medical</span></div>
+          <div class="ph ph-industrial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></svg><span>BUSINESS &amp; RETAIL</span></div>
         </figure>
     </div>
     <div class="sec-ctrl">
       <button type="button" class="arrow-btn" id="secPrev" aria-label="Previous sector">&larr;</button>
-      <div class="dots"><button type="button" class="dot" data-i="0" aria-label="Food &amp; Beverage"></button><button type="button" class="dot" data-i="1" aria-label="Beauty"></button><button type="button" class="dot" data-i="2" aria-label="Education"></button><button type="button" class="dot" data-i="3" aria-label="Industrial"></button><button type="button" class="dot" data-i="4" aria-label="Hospitality"></button><button type="button" class="dot" data-i="5" aria-label="Medical"></button></div>
+      <div class="dots">
+        <button type="button" class="dot" data-i="0" aria-label="FOOD &amp; BEVERAGE"></button>
+        <button type="button" class="dot" data-i="1" aria-label="MEDICAL &amp; HEALTHCARE"></button>
+        <button type="button" class="dot" data-i="2" aria-label="BEAUTY &amp; LIFESTYLE"></button>
+        <button type="button" class="dot" data-i="3" aria-label="SERVICE &amp; TRAVEL INDUSTRIES"></button>
+        <button type="button" class="dot" data-i="4" aria-label="EDUCATION &amp; TRAINING"></button>
+        <button type="button" class="dot" data-i="5" aria-label="BUSINESS &amp; RETAIL"></button>
+      </div>
       <button type="button" class="arrow-btn" id="secNext" aria-label="Next sector">&rarr;</button>
     </div>
     <div class="sec-more-row"><a class="more-btn" id="secMore" href="#work-food">View more <span aria-hidden="true">&rarr;</span></a></div>
@@ -1649,7 +1654,6 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     'Branding': 'الهوية البصرية', 'Web Design': 'تصميم المواقع', 'Motion Graphics': 'موشن جرافيك',
     'Social Media': 'السوشال ميديا', 'Video Production': 'إنتاج الفيديو', 'Marketing': 'التسويق',
     'Sectors we work in': 'القطاعات التي نعمل بها',
-    'Food & Beverage': 'الأغذية والمشروبات', 'Beauty': 'التجميل', 'Education': 'التعليم', 'Industrial': 'الصناعة', 'Hospitality': 'الضيافة',
     'Results': 'النتائج', 'Results That': 'نتائج', 'Speak': 'تتحدث',
     'Real brands, real work, and what changed after it went live.': 'علامات حقيقية، وشغل حقيقي، وما تغيّر بعد إطلاقه.',
     'Allure: A Beauty Brand Reborn': 'Allure: علامة تجميل بروح جديدة',
@@ -1896,25 +1900,39 @@ html[lang=ar] .stage-bottom { direction: rtl; }
 </script>
 
 <script>
+// The carousel, project filters, and FAQ use the same sector names and order.
+const KAIA_SECTORS = [
+  { key: "food", cover: "food",
+    label: ["FOOD & BEVERAGE", "قطاع الأغذية والمشروبات"],
+    description: ["Brands that look as good as they taste, from menus to packaging.", "علامات تبدو رائعة كطعمها، من القوائم إلى التغليف."] },
+  { key: "medical", cover: "medical",
+    label: ["MEDICAL & HEALTHCARE", "القطاع الطبي والصحي"],
+    description: ["Trustworthy branding for clinics, pharmacies, and healthcare providers.", "هويات موثوقة للعيادات والصيدليات ومقدّمي الرعاية الصحية."] },
+  { key: "beauty", cover: "beauty",
+    label: ["BEAUTY & LIFESTYLE", "قطاع الجمال ونمط الحياة"],
+    description: ["Elegant identities and content for beauty and lifestyle brands.", "هويات ومحتوى أنيق لعلامات الجمال ونمط الحياة."] },
+  { key: "service-travel", cover: "hospitality",
+    label: ["SERVICE & TRAVEL INDUSTRIES", "قطاع الخدمات والسياحة"],
+    description: ["Memorable brand experiences for service businesses, travel brands, and hotels.", "هويات وتجارب لا تُنسى لشركات الخدمات والسياحة والفنادق."] },
+  { key: "education", cover: "education",
+    label: ["EDUCATION & TRAINING", "قطاع التعليم والتدريب"],
+    description: ["Clear, friendly design for schools, training providers, and learning platforms.", "تصميم واضح وودود للمدارس ومؤسسات التدريب ومنصات التعلّم."] },
+  { key: "business-retail", cover: "industrial",
+    label: ["BUSINESS & RETAIL", "قطاع الأعمال والتجارة"],
+    description: ["Distinctive branding for businesses, retailers, and commercial brands.", "هويات مميّزة للشركات ومحلات التجزئة والعلامات التجارية."] }
+];
+const KAIA_SECTOR_ALIASES = new Map([
+  ['hospitality', 'service-travel'],
+  ['industrial', 'business-retail'],
+  ['other', 'business-retail']
+]);
+const kaiaSectorKey = key => KAIA_SECTOR_ALIASES.get(key) ?? key;
+
 // Sectors: each scroll step brings the next card to the center; title and text swap with it.
 (() => {
   const sec = document.getElementById('sectors');
   if (!sec) return;
-  const DATA = [
-    { t: "Food & Beverage", d: "Brands that look as good as they taste, from menus to packaging." },
-    { t: "Beauty", d: "Elegant identities and content for beauty and personal care brands." },
-    { t: "Education", d: "Clear, friendly design for schools, academies and learning platforms." },
-    { t: "Industrial", d: "Strong, trustworthy branding for factories, trade and industry." },
-    { t: "Hospitality", d: "Warm, memorable experiences for hotels, restaurants and cafés." },
-    { t: "Medical", d: "Calm, trustworthy branding for clinics, doctors and pharmacies." }
-  ];
-  if (window.SITE_LANG === 'ar') DATA.splice(0, DATA.length,
-    { t: "الأغذية والمشروبات", d: "علامات تبدو رائعة كطعمها، من القوائم إلى التغليف." },
-    { t: "التجميل", d: "هويات ومحتوى أنيق لعلامات التجميل والعناية الشخصية." },
-    { t: "التعليم", d: "تصميم واضح وودود للمدارس والأكاديميات ومنصات التعلّم." },
-    { t: "الصناعة", d: "هويات قوية وموثوقة للمصانع والتجارة والصناعة." },
-    { t: "الضيافة", d: "تجارب دافئة لا تُنسى للفنادق والمطاعم والمقاهي." },
-    { t: "القطاع الطبي", d: "هويات هادئة وموثوقة للعيادات والأطباء والصيدليات." });
+  const lang = window.SITE_LANG === 'ar' ? 1 : 0;
   const cards = [...sec.querySelectorAll('.sec-card')];
   const dots = [...sec.querySelectorAll('.dot')];
   const title = document.getElementById('secTitle'), desc = document.getElementById('secDesc');
@@ -1923,9 +1941,9 @@ html[lang=ar] .stage-bottom { direction: rtl; }
   let shown = -1;
 
   function setText(i) {
-    title.innerHTML = DATA[i].t.split(' ').map((w, k) =>
+    title.innerHTML = KAIA_SECTORS[i].label[lang].split(' ').map((w, k) =>
       `<span class="w"><span style="--i:${k}">${w.replace(/&/g, '&amp;')}</span></span>`).join(' ');
-    desc.textContent = DATA[i].d;
+    desc.textContent = KAIA_SECTORS[i].description[lang];
     desc.style.animation = 'none'; void desc.offsetWidth; desc.style.animation = '';
     dots.forEach((d, k) => d.classList.toggle('on', k === i));
   }
@@ -1955,12 +1973,17 @@ html[lang=ar] .stage-bottom { direction: rtl; }
   }
   document.getElementById('secPrev').addEventListener('click', () => goTo(shown - 1));
   document.getElementById('secNext').addEventListener('click', () => goTo(shown + 1));
-  dots.forEach((d, k) => d.addEventListener('click', () => goTo(k)));
+  dots.forEach((d, k) => {
+    d.setAttribute('aria-label', KAIA_SECTORS[k].label[lang]);
+    d.addEventListener('click', () => goTo(k));
+  });
   // the card in the middle opens that sector's brands; a side card first comes to the middle
-  const keyOf = c => ([...c.querySelector('.ph').classList].find(x => x.startsWith('ph-')) || 'ph-food').slice(3);
   cards.forEach((c, k) => {
+    const sector = KAIA_SECTORS[k], label = sector.label[lang];
     c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button');
-    const open = () => { if (k === shown) location.hash = 'work-' + keyOf(c); else goTo(k); };
+    c.setAttribute('aria-label', (lang ? 'عرض أعمال ' : 'View work in ') + label);
+    c.querySelector('.ph span').textContent = label;
+    const open = () => { if (k === shown) location.hash = 'work-' + sector.key; else goTo(k); };
     c.addEventListener('click', open);
     c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
@@ -1977,8 +2000,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
 (() => {
   const AR = window.SITE_LANG === 'ar';
   const T = (en, ar) => AR ? ar : en;
-  const SECTORS = [['food', 'Food & Beverage', 'الأغذية والمشروبات'], ['beauty', 'Beauty', 'التجميل'], ['education', 'Education', 'التعليم'],
-    ['industrial', 'Industrial', 'الصناعة'], ['hospitality', 'Hospitality', 'الضيافة'], ['medical', 'Medical', 'القطاع الطبي'], ['other', 'More brands', 'علامات أخرى']];
+  const SECTORS = KAIA_SECTORS.map(({ key, label }) => [key, ...label]);
   const SERVICES = [['branding', 'Branding', 'الهوية البصرية'], ['web', 'Web Design', 'تصميم المواقع'], ['motion', 'Motion Graphics', 'موشن جرافيك'],
     ['social', 'Social Media', 'السوشال ميديا'], ['video', 'Video Production', 'إنتاج الفيديو'], ['marketing', 'Marketing', 'التسويق'], ['photo', 'Photography', 'التصوير']];
   const name = (list, k) => { const r = list.find(s => s[0] === k); return r ? (AR ? r[2] : r[1]) : k; };
@@ -2009,11 +2031,12 @@ html[lang=ar] .stage-bottom { direction: rtl; }
   document.getElementById('workBack').innerHTML = `${backArrow} <span>${T('Back', 'رجوع')}</span>`;
   let lastSector = 'all';
 
-  function renderWork(sector) {
+  function renderWork(key) {
+    const sector = kaiaSectorKey(key);
     lastSector = sector;
     chips.innerHTML = [['all', 'All', 'الكل'], ...SECTORS].map(([k, en, ar]) =>
       `<a class="chip${k === sector ? ' on' : ''}" href="#work${k === 'all' ? '' : '-' + k}">${esc(AR ? ar : en)}</a>`).join('');
-    const list = CLIENTS.filter(c => sector === 'all' || c.sector === sector);
+    const list = CLIENTS.filter(c => sector === 'all' || kaiaSectorKey(c.sector) === sector);
     grid.innerHTML = list.length ? list.map((c, i) => `
       <a class="logo-tile" style="--i:${i}" href="#client-${c.id}" aria-label="${esc(c.name)}">
         ${c.logo ? `<img src="${esc(c.logo)}" alt="">` : `<span class="wm">${esc(c.name)}</span>`}
@@ -2169,7 +2192,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
   const more = document.getElementById('secMore');
   if (more) more.addEventListener('click', () => {
     const i = [...document.querySelectorAll('#sectors .dot')].findIndex(d => d.classList.contains('on'));
-    more.href = '#work-' + SECTORS[Math.max(0, i)][0];
+    more.href = '#work-' + KAIA_SECTORS[Math.max(0, i)].key;
   });
   route();
 })();
@@ -2208,9 +2231,9 @@ html[lang=ar] .stage-bottom { direction: rtl; }
 (() => {
   const C = window.KAIA_SECTOR_COVERS;
   if (!C) return;
-  document.querySelectorAll('#sectors .sec-card').forEach(card => {
+  document.querySelectorAll('#sectors .sec-card').forEach((card, i) => {
     const ph = card.querySelector('.ph');
-    const k = ([...ph.classList].find(c => c.startsWith('ph-')) || '').slice(3);
+    const k = KAIA_SECTORS[i].cover;
     if (!C[k]) return;
     const img = new Image(); img.src = C[k]; img.alt = ''; img.className = 'sec-img'; img.decoding = 'async';
     // which part of the square picture to keep when it fills the wide card
@@ -3472,8 +3495,8 @@ return {};
   const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
 
   const C = window.KAIA_CLIENTS || [];
-  const KEYS = ['food', 'beauty', 'education', 'industrial', 'hospitality', 'medical'];
-  const nSec = new Set(C.map(c => c.sector).filter(s => KEYS.includes(s))).size || 6;
+  const keys = KAIA_SECTORS.map(({ key }) => key);
+  const nSec = new Set(C.map(c => kaiaSectorKey(c.sector)).filter(key => keys.includes(key))).size || keys.length;
   sec.querySelector('.bey-sub').textContent = C.length
     ? (AR ? `${C.length} علامة تجارية في ${nSec} قطاعات، من الهوية إلى الموشن.` : `${C.length} brands across ${nSec} sectors, from identity to motion.`)
     : (AR ? 'علامات من ستة قطاعات، من الهوية إلى الموشن.' : 'Brands from six sectors, from identity to motion.');
@@ -3485,13 +3508,13 @@ return {};
   const bySec = {};
   C.forEach(c => {
     const src = IMG.test(c.cover || '') ? c.cover : ((c.items || []).find(i => IMG.test(i.src)) || {}).src;
-    if (src) (bySec[c.sector] = bySec[c.sector] || []).push({ id: c.id, name: c.name, src });
+    const key = kaiaSectorKey(c.sector);
+    if (src) (bySec[key] = bySec[key] || []).push({ id: c.id, name: c.name, src });
   });
   const lists = Object.values(bySec), items = [];
   for (let k = 0; items.length < 20 && lists.some(l => l.length); k++) { const l = lists[k % lists.length]; if (l.length) items.push(l.shift()); }
   if (!items.length) {   // no client data (preview page): sector tiles stand in for the work
-    const NAMES = AR ? ['الأغذية', 'التجميل', 'التعليم', 'الصناعة', 'الضيافة', 'الطبي'] : ['Food', 'Beauty', 'Education', 'Industrial', 'Hospitality', 'Medical'];
-    for (let i = 0; i < 12; i++) items.push({ key: KEYS[i % 6], label: NAMES[i % 6] });
+    for (const { cover, label } of [...KAIA_SECTORS, ...KAIA_SECTORS]) items.push({ key: cover, label: label[AR ? 1 : 0] });
   }
 
   const stream = sec.querySelector('.bey-stream');
@@ -3861,8 +3884,8 @@ return {};
      'We are a creative marketing agency. Marketing, web development, SEO, video production, design and branding, and influencer marketing, all under one roof and one clear strategy.',
      'نحن وكالة تسويق إبداعية. نقدّم التسويق، وتطوير المواقع، وتحسين محركات البحث، وإنتاج الفيديو، والتصميم والهوية، والتسويق عبر المؤثرين، كلها تحت سقف واحد وضمن استراتيجية واحدة واضحة.'],
     ['Which industries do you work with?', 'مع أي قطاعات تعملون؟',
-     'Brands from six sectors: food and beverage, beauty, education, industrial, hospitality and medical. If your brand sits somewhere else, talk to us anyway.',
-     'نعمل مع علامات من ستة قطاعات: الأغذية والمشروبات، والتجميل، والتعليم، والصناعة، والضيافة، والقطاع الطبي. وإن كانت علامتك في مجال آخر، تواصل معنا على أي حال.'],
+     `We work with brands in ${KAIA_SECTORS.map(({ label }) => label[0]).join(', ')}. If your brand sits somewhere else, talk to us anyway.`,
+     `نعمل مع علامات في ${KAIA_SECTORS.map(({ label }) => label[1]).join('، ')}. وإن كانت علامتك في مجال آخر، تواصل معنا.`],
     ['How do we start working together?', 'كيف نبدأ العمل معاً؟',
      'Send us a message through the form below. We get to know your brand, your audience and your goals, then come back with a clear plan and a proposal.',
      'أرسل لنا رسالة من النموذج في الأسفل. نتعرّف على علامتك وجمهورك وأهدافك، ثم نعود إليك بخطة واضحة وعرض مفصّل.'],
