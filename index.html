@@ -510,13 +510,13 @@ html[lang=ar] .bey-sub { max-width: 24em; }
 .menu-list .mn { display: inline-block; font-size: .26em; font-weight: 600; letter-spacing: .12em; color: #bca585; vertical-align: top;
   margin-top: .7em; margin-inline-end: .9em; min-width: 2ch; font-family: var(--display); }
 
-/* services palette: 353425 background, bca585 outer arch, 9fad94 middle and inner arches, cec7b4 door */
+/* services palette: 353425 background and inner arch, bca585 outer arch, 9fad94 middle arch, cec7b4 door */
 .services { background: #353425; }
 /* exact brand colours, flat; no dotted texture on top; a soft shadow separates each arch from the one behind it */
 .arch::after { display: none; }
 .a1 { background: #bca585; }
 .a2 { background: #9fad94; box-shadow: 0 -10px 30px rgba(53, 52, 37, .22); }
-.a3 { background: #9fad94; box-shadow: 0 -12px 32px rgba(53, 52, 37, .3); }
+.a3 { background: #353425; box-shadow: 0 -12px 32px rgba(53, 52, 37, .3); }
 .leaf { background: #cec7b4; box-shadow: inset 0 0 0 1px rgba(53, 52, 37, .22); }
 
 /* story step titles: a second line in the regular font, bold ("Our Creativity" / "Is Our Difference") */
@@ -577,6 +577,9 @@ html[lang="ar"] .rs-card p { max-width: none; }
 /* service icons: just the icon, no white tile behind it */
 .svc .ic { background: none; box-shadow: none; border-radius: 0; width: clamp(34px, 3.6vw, 46px); color: #2a291d; }
 .svc .ic svg { width: 100%; height: 100%; stroke-width: 1.6; }
+@media (min-width: 701px) {
+  .svc.on-bg .ic, .svc.on-bg span { color: #f2f0e5; }
+}
 
 /* work pages: logos and posts rise in as they scroll into view (not all at once when the page opens) */
 .ov .rv { opacity: 0; translate: 0 40px; animation: none;
