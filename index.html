@@ -273,7 +273,6 @@ html.ov-open, html.ov-open body { overflow: hidden; }
 .logo-tile:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .55); }
 .logo-tile img { max-width: 62%; max-height: 52%; object-fit: contain; }
 .logo-tile .wm { font-family: var(--display); font-weight: 700; font-size: clamp(1rem, 3vw, 2.2rem); letter-spacing: -.02em; text-align: center; padding: 0 8%; }
-.logo-tile small { position: absolute; left: 0; right: 0; bottom: 10%; text-align: center; font-size: clamp(.62rem, 1.1vw, .8rem); letter-spacing: .1em; text-transform: uppercase; color: #8f7a5a; }
 .logo-tile .go { position: absolute; top: 8%; right: 6%; width: clamp(24px, 3vw, 36px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(53, 52, 37, .2);
   display: grid; place-items: center; font-size: .9rem; opacity: 0; transform: translateX(-6px); transition: .3s; }
 .logo-tile:hover .go { opacity: 1; transform: none; }
@@ -283,7 +282,6 @@ html.ov-open, html.ov-open body { overflow: hidden; }
 .logo-tile { width: min(100%, 230px); aspect-ratio: 1 / 1; border-radius: 50% !important; box-shadow: inset 0 0 0 1px rgba(53, 52, 37, .08); }
 .logo-tile img { max-width: 58%; max-height: 42%; }
 .logo-tile .wm { font-size: clamp(.9rem, 2.2vw, 1.6rem); padding: 0 16%; }
-.logo-tile small { bottom: 16%; font-size: clamp(.55rem, .9vw, .7rem); }
 .logo-tile .go { top: 14%; right: 14%; }
 .logo-tile:hover { transform: translateY(-6px) scale(1.03); }
 @keyframes tileIn { from { opacity: 0; transform: translateY(24px); } }
@@ -1176,7 +1174,6 @@ html[lang=ar] .stage-bottom { direction: rtl; }
   .stk-media { min-height: 200px; }
   .post { border-radius: 10px; }
   .logo-tile { border-radius: 14px; }
-  .logo-tile small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .ov, .logo-tile { transition: none; animation: none; } }
 
@@ -2015,9 +2012,9 @@ html[lang=ar] .stage-bottom { direction: rtl; }
       `<a class="chip${k === sector ? ' on' : ''}" href="#work${k === 'all' ? '' : '-' + k}">${esc(AR ? ar : en)}</a>`).join('');
     const list = CLIENTS.filter(c => sector === 'all' || c.sector === sector);
     grid.innerHTML = list.length ? list.map((c, i) => `
-      <a class="logo-tile" style="--i:${i}" href="#client-${c.id}" aria-label="${esc(c.name)}, ${esc(name(SECTORS, c.sector))}">
+      <a class="logo-tile" style="--i:${i}" href="#client-${c.id}" aria-label="${esc(c.name)}">
         ${c.logo ? `<img src="${esc(c.logo)}" alt="">` : `<span class="wm">${esc(c.name)}</span>`}
-        <small>${esc(name(SECTORS, c.sector))}</small><span class="go" aria-hidden="true">${AR ? '&larr;' : '&rarr;'}</span>
+        <span class="go" aria-hidden="true">${AR ? '&larr;' : '&rarr;'}</span>
       </a>`).join('') : `<p class="empty">${T('No brands in this sector yet.', 'لا توجد علامات في هذا القطاع بعد.')}</p>`;
   }
 
