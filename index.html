@@ -357,7 +357,12 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .menu { transition: none; } .menu.open .menu-list button { animation: none; opacity: 1; transform: none; } }
 
 /* ===== Arabic ===== */
-html[lang="ar"] { --display: "GE SS Two", "IBM Plex Sans Arabic", "Segoe UI", sans-serif; --body: "GE SS Two", "IBM Plex Sans Arabic", "Segoe UI", sans-serif; }
+@font-face { font-family: "KAIA Western Digits"; src: url("assets/fonts/CenturyGothic.ttf") format("truetype"); font-weight: 400; font-display: swap; unicode-range: U+0030-0039; }
+@font-face { font-family: "KAIA Western Digits"; src: url("assets/fonts/CenturyGothic-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; unicode-range: U+0030-0039; }
+html[lang="ar"] {
+  --display: "KAIA Western Digits", "GE SS Two", "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+  --body: var(--display);
+}
 html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] .sec-title, html[lang="ar"] .ov-h, html[lang="ar"] .menu-list button,
 html[lang="ar"] .stk-text h3 { letter-spacing: 0; line-height: 1.25; }
 html[lang="ar"] .eyebrow, html[lang="ar"] .sec-eyebrow, html[lang="ar"] .hint, html[lang="ar"] .lang-label { letter-spacing: 0; }
@@ -418,6 +423,9 @@ html, body { margin: 0; }
 .kaia-statement .ks-line1 { display: block; white-space: nowrap; }
 .kaia-statement .ks-line2 { display: block; width: max-content; white-space: nowrap; font-weight: 400; letter-spacing: 0; margin-top: .18em; }
 html[lang=ar] .about-copy .scene-title.kaia-statement { letter-spacing: 0; line-height: 1.35; }
+html[lang=ar] .kaia-statement .ks-line2 {
+  width: auto; white-space: normal; font-size: clamp(1.2rem, 1.7vw, 1.8rem); line-height: 1.5;
+}
 @media (max-width: 700px) { .about-copy .scene-title.kaia-statement { font-size: 38px; margin-bottom: 18px; } }
 
 /* hero finished scene: full photo on desktop, no faded or blurred edges */
@@ -429,12 +437,11 @@ html[lang=ar] .about-copy .scene-title.kaia-statement { letter-spacing: 0; line-
   .sculpture-panel .kaia-statement { text-shadow: 0 2px 18px rgba(15, 15, 10, .55); }
 }
 
-/* logo stays pinned top-left while the hero is on screen, then slides away */
+/* The header stays pinned while the page scrolls. */
 nav[data-boot-block] { position: fixed; top: 0; left: 0; right: 0; z-index: 30;
   padding-top: env(safe-area-inset-top, 0px);
   background: linear-gradient(180deg, rgba(26, 25, 16, .55), rgba(26, 25, 16, 0));
   transition: transform .45s cubic-bezier(.2,.75,.2,1), opacity .35s; }
-nav[data-boot-block].nav-away { transform: translateY(-110%); opacity: 0; pointer-events: none; }
 
 /* hero on phones: full-screen photo, statement over the lower part with a soft dark fade under it */
 @media (max-width: 700px) {
@@ -642,17 +649,12 @@ html[lang="ar"] .sg-line .w.gold { font-family: inherit; font-size: inherit; fon
 /* results keep their white background after the strategy section */
 .rs { background: #fff !important; }
 
-/* logo stays visible all the way down: full size on the hero, smaller after it; olive over light sections, cream over dark */
-nav[data-boot-block].nav-away { transform: none; opacity: 1; pointer-events: auto; }
-nav[data-boot-block] .logo img { transition: height .45s cubic-bezier(.2, .75, .2, 1); }
-nav[data-boot-block].nav-mini { background: none; }
-nav[data-boot-block].nav-mini .wrap { padding-block: 14px; }
-nav[data-boot-block].nav-mini .logo img { height: 32px; }
+/* Keep the header size through the page and adapt the logo color to the section. */
+nav[data-boot-block].nav-scrolled { background: none; }
 nav[data-boot-block].nav-light .logo .logo-cream { display: none !important; }
 nav[data-boot-block].nav-light .logo .logo-olive { display: block !important; }
 html.menu-open nav[data-boot-block] .logo .logo-cream { display: block !important; }
 html.menu-open nav[data-boot-block] .logo .logo-olive { display: none !important; }
-@media (max-width: 700px) { nav[data-boot-block].nav-mini .logo img { height: 28px; } }
 
 /* eight menu items: a little smaller so they all fit on one screen */
 .menu-list { gap: 0; }
@@ -917,6 +919,9 @@ html[dir="rtl"] .cx-steps i::after { transform-origin: right; }
 .cx-bg { left: -4% !important; width: 108% !important; max-width: none !important; will-change: auto; image-rendering: auto; }
 .cx-tw img { max-width: none !important; }
 /* screen 2: one clear, clickable map card */
+html[lang="ar"] .cx-visit .cx-h { font-size: clamp(2rem, 5vw, 4.7rem); text-wrap: balance; }
+.cx-visit-lead { display: none; }
+html[lang="ar"] .cx-visit-lead { display: block; max-width: none; }
 .cx-map { display: inline-flex; align-items: center; gap: 16px; margin-top: 30px; padding: 14px 18px 14px 14px; border-radius: 22px; text-decoration: none; color: #353425;
   background: #f2f0e5; box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .55); transition: transform .3s cubic-bezier(.2, .75, .2, 1), box-shadow .3s; }
 .cx-map:hover { transform: translateY(-3px); box-shadow: 0 26px 50px -18px rgba(0, 0, 0, .65); }
@@ -1302,7 +1307,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
         <div class="scene-shade"></div>
       </div>
       <article class="about-copy" id="about" tabindex="-1">
-        <h1 class="scene-title kaia-statement"><span class="ks-line1"><span class="ks-measure">KAIA BY</span> L&amp;G</span><span class="ks-line2">Marketing Agency</span></h1>
+        <h1 class="scene-title kaia-statement"><span class="ks-line1"><span class="ks-measure">KAIA BY</span> <bdi lang="en" dir="ltr">L&amp;G</bdi></span><span class="ks-line2">Marketing Agency</span></h1>
         <p class="about-lead">We are KAIA by L&amp;G. A marketing agency with a different perspective.</p>
         <p class="about-description">We bring strategy, creativity, and storytelling together to give your brand a clear voice and a distinctive presence.</p>
         <button class="text-link" type="button" data-next-scene><span>Explore our world</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -1518,7 +1523,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
           <div class="cx-shade" aria-hidden="true"></div>
           <div class="cx-copy">
             <div class="cx-eyebrow" data-ar="تواصل معنا">Contact</div>
-            <h2 class="cx-h" data-ar="لنتحدّث">Let's <em>Talk</em></h2>
+            <h2 class="cx-h" data-ar="دعنا نتحدث">Let's <em>Talk</em></h2>
             <a class="cx-num" id="cxNum" href="tel:+962790726222" dir="ltr">+962 79 072 6222</a>
             <div class="cx-btns">
               <a class="cx-btn" id="cxCall" href="tel:+962790726222" data-ar="اتصل بنا">Call us</a>
@@ -1527,12 +1532,13 @@ html[lang=ar] .stage-bottom { direction: rtl; }
           </div>
         </article>
 
-        <article class="cx-panel" aria-label="Visit us">
+        <article class="cx-panel cx-visit" aria-label="Visit us">
           <img class="cx-bg" src="assets/contact/door.webp" alt="" loading="lazy">
           <div class="cx-shade"></div>
           <div class="cx-copy">
             <div class="cx-eyebrow" data-ar="زورونا">Visit us</div>
-            <h2 class="cx-h" data-ar="فرص <em>مفتوحة</em>">Open <em>Opportunities</em></h2>
+            <h2 class="cx-h" data-ar="افتح الباب لفرص <em>استثنائية</em>">Open <em>Opportunities</em></h2>
+            <p class="cx-lead cx-visit-lead" lang="ar">ادخل بعقلية مختلفة، واخرج بنتائج استثنائية</p>
             <a class="cx-map" id="cxMap" href="#" target="_blank" rel="noopener">
               <span class="cx-map-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span>
               <span class="cx-map-t"><small data-ar="موقعنا">Find us</small><b data-ar="افتح على خرائط Google">Open in Google Maps</b></span>
@@ -1648,7 +1654,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     'We are KAIA by L&G. A marketing agency with a different perspective.': 'نحن كايا من إل آند جي، وكالة تسويق بمنظور مختلف.',
     'We bring strategy, creativity, and storytelling together to give your brand a clear voice and a distinctive presence.': 'نجمع الاستراتيجية والإبداع وفن سرد القصص لنمنح علامتك صوتًا واضحًا وحضورًا مميزًا.',
     'Explore our world': 'اكتشف عالمنا', 'A different perspective.': 'منظور مختلف.', 'Scroll to bring it together': 'مرّر لتكتمل الصورة', 'Skip intro': 'تخطَّ المقدمة',
-    'KAIA BY': 'كايا من', 'L&G': 'إل آند جي', 'Marketing Agency': 'وكالة تسويق',
+    'KAIA BY': 'كايا بإدارة', 'Marketing Agency': 'وكالة متخصصة في التسويق والإستشارات التسويقية',
     'What we do': 'ماذا نقدّم',
     'Our Services': 'خدماتنا',
     'Branding': 'الهوية البصرية', 'Web Design': 'تصميم المواقع', 'Motion Graphics': 'موشن جرافيك',
@@ -1665,7 +1671,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     'Our Strategy': 'استراتيجيتنا', 'Understand': 'نفهم', 'Create': 'نبتكر', 'Grow': 'ننمو',
     'Your people and your market': 'جمهورك وسوقك', 'One clear idea, beautifully made': 'فكرة واحدة واضحة، بتنفيذ جميل',
     'Measure, learn and do more of what works': 'نقيس ونتعلّم ونكثّر مما ينجح',
-    'How We Think': 'كيف نفكّر', 'What We Achieve': 'ماذا نحقّق', "Let's Talk": 'لنتحدّث',
+    'How We Think': 'كيف نفكّر', 'What We Achieve': 'ماذا نحقّق', "Let's Talk": 'دعنا نتحدث',
     'Web Development': 'تطوير المواقع', 'SEO Optimization': 'تحسين محركات البحث', 'Design and Branding': 'التصميم والهوية', 'Influencer Marketing': 'التسويق عبر المؤثرين',
     'Contact': 'تواصل معنا', "Let's Build Something": 'لنصنع شيئاً', 'Together': 'معاً',
     "Tell us about your brand and what you need. We'll take it from there.": 'احكِ لنا عن علامتك وما تحتاجه، والباقي علينا.',
@@ -2248,6 +2254,7 @@ const kaiaSectorKey = key => KAIA_SECTOR_ALIASES.get(key) ?? key;
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
+  if (window.SITE_LANG === 'ar') return;
   const measure = document.querySelector('.kaia-statement .ks-measure'), line2 = document.querySelector('.kaia-statement .ks-line2');
   if (!measure || !line2) return;
   function fit() {
@@ -3384,12 +3391,11 @@ return {};
 </script>
 
 <script>
-// Hide the pinned logo once the hero has scrolled past
+// Adapt the fixed header to the section underneath it.
 (() => {
   const nav = document.querySelector('nav[data-boot-block]'), hero = document.getElementById('opening');
   if (!nav || !hero) return;
   let ticking = false;
-  // after the hero the logo shrinks; its colour follows whatever is behind it (light section -> olive logo)
   const logo = nav.querySelector('.logo');
   const lum = c => { const m = c.match(/[\d.]+/g); if (!m) return null; const [r, g, b, a = 1] = m.map(Number); return a < .5 ? null : (.299 * r + .587 * g + .114 * b) / 255; };
   const behind = () => {
@@ -3407,7 +3413,7 @@ return {};
   const update = () => {
     ticking = false;
     const past = hero.getBoundingClientRect().bottom < 140;
-    nav.classList.toggle('nav-mini', past);
+    nav.classList.toggle('nav-scrolled', past);
     nav.classList.toggle('nav-light', past && behind() > .6);
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
