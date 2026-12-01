@@ -582,12 +582,28 @@ html[lang="en"] .rs-title .rw:has(em) { padding: .3em .22em .26em; margin: -.3em
 .rs-gallery--paid img { object-fit: contain; }
 .rs-photo:focus-visible { position: relative; z-index: 1; outline: 3px solid #f2f0e5; outline-offset: -4px; }
 @media (hover: hover) { .rs-photo:hover img { filter: brightness(1.09); } }
+.rs-gallery.is-rotating { display: block; position: relative; isolation: isolate; }
+.rs-gallery.is-rotating .rs-photo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .65s ease; }
+.rs-gallery.is-rotating .rs-photo.is-current { opacity: 1; z-index: 1; pointer-events: auto; }
+.rs-gallery.is-rotating .rs-photo img { transform: scale(1.04); transition: transform .9s ease; }
+.rs-gallery.is-rotating .rs-photo.is-current img, .rs-gallery--paid.is-rotating .rs-photo img { transform: none; }
+.rs-gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.rs-slide-dots { display: flex; align-items: center; }
+.rs-gallery-controls button { border: 0; min-height: 40px; padding: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.rs-gallery-controls button:focus-visible { outline: 2px solid #8f7a5a; outline-offset: -2px; border-radius: 4px; }
+.rs-slide-dot { width: 32px; display: grid; place-items: center; }
+.rs-slide-dot::before { content: ""; width: 10px; height: 6px; border-radius: 6px; background: #9e957e; }
+.rs-slide-dot[aria-current="true"]::before { width: 19px; background: #353425; }
+.rs-gallery-controls .rs-play { padding-inline: 8px; font: 600 .85rem var(--display); }
+.rs-gallery-controls .rs-play:hover { text-decoration: underline; }
+.rs-gallery-controls + h3 { margin-top: 12px; }
 .rs-card h3 { font-family: var(--display); font-size: clamp(1.4rem, 2vw, 2rem); letter-spacing: -.035em; line-height: 1.1; margin: 24px 0 0; font-weight: 700; color: var(--ink); }
 .rs-card p { margin: 10px 0 0; color: #6b6955; line-height: 1.55; font-size: 1rem; max-width: 38ch; }
 html[lang="ar"] .rs-card p { max-width: none; }
 @media (max-width: 860px) { .rs-cards { grid-template-columns: 1fr; gap: 44px; max-width: 560px; } }
 @media (prefers-reduced-motion: reduce) {
   .rs-card { opacity: 1; transform: none; transition: none; }
+  .rs-gallery.is-rotating .rs-photo, .rs-gallery.is-rotating .rs-photo img { transition: none; }
 }
 
 /* service icons: just the icon, no white tile behind it */
@@ -2306,15 +2322,89 @@ const kaiaSectorKey = key => KAIA_SECTOR_ALIASES.get(key) ?? key;
     if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lbOpen(p); }
   });
 
-  document.querySelectorAll('.rs-gallery').forEach(gallery => {
+  const resultsMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.rs-gallery').forEach((gallery, galleryIndex) => {
     const photos = [...gallery.querySelectorAll('.rs-photo')];
     const title = document.getElementById(gallery.getAttribute('aria-labelledby')).textContent;
-    photos.forEach(photo => {
+    const card = gallery.closest('.rs-card');
+    const controls = document.createElement('div');
+    controls.className = 'rs-gallery-controls';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', T('Gallery controls for ', 'التحكم في صور ') + title);
+    const dots = document.createElement('div');
+    dots.className = 'rs-slide-dots';
+    const playback = document.createElement('button');
+    playback.className = 'rs-play';
+    playback.type = 'button';
+    controls.append(dots, playback);
+    gallery.after(controls);
+
+    let current = 0;
+    let visible = !('IntersectionObserver' in window);
+    let hovered = false;
+    let paused = false;
+    let timer;
+
+    const selectors = photos.map((photo, index) => {
       const img = photo.querySelector('img');
       if (AR) img.alt = img.dataset.altAr;
       photo.setAttribute('aria-label', T('View ', 'عرض ') + img.alt);
       photo.addEventListener('click', () => lbOpen(photo, photos, title));
+
+      const dot = document.createElement('button');
+      dot.className = 'rs-slide-dot';
+      dot.type = 'button';
+      dot.setAttribute('aria-label', T(`Show photo ${index + 1} of ${photos.length}`, `اعرض الصورة ${index + 1} من ${photos.length}`));
+      dot.addEventListener('click', () => { show(index); schedule(); });
+      dots.append(dot);
+      return dot;
     });
+
+    function show(index) {
+      current = index;
+      photos.forEach((photo, i) => {
+        const active = i === current;
+        photo.inert = !active;
+        photo.setAttribute('aria-hidden', String(!active));
+        photo.classList.toggle('is-current', active);
+        if (active) selectors[i].setAttribute('aria-current', 'true');
+        else selectors[i].removeAttribute('aria-current');
+      });
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      const reading = card.matches(':focus-within') && document.activeElement !== playback;
+      if (!visible || paused || hovered || reading || resultsMotion.matches || document.hidden) return;
+      timer = setTimeout(() => {
+        if (lb.hidden && !document.documentElement.classList.contains('ov-open')) show((current + 1) % photos.length);
+        schedule();
+      }, 4300 + galleryIndex * 550);
+    }
+
+    function updatePlayback() {
+      playback.hidden = resultsMotion.matches;
+      playback.textContent = paused ? T('Play', 'تشغيل') : T('Pause', 'إيقاف مؤقت');
+      playback.setAttribute('aria-label', paused ? T('Play slideshow', 'تشغيل العرض') : T('Pause slideshow', 'إيقاف العرض مؤقتاً'));
+      schedule();
+    }
+
+    show(0);
+    gallery.classList.add('is-rotating');
+    playback.addEventListener('click', () => { paused = !paused; updatePlayback(); });
+    gallery.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; schedule(); } });
+    gallery.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = false; schedule(); } });
+    card.addEventListener('focusin', schedule);
+    card.addEventListener('focusout', () => queueMicrotask(schedule));
+    document.addEventListener('visibilitychange', schedule);
+    resultsMotion.addEventListener('change', updatePlayback);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= .25;
+        schedule();
+      }, { threshold: .25 }).observe(gallery);
+    }
+    updatePlayback();
   });
 
   function renderClient(c) {
