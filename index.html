@@ -43,7 +43,6 @@
 @font-face { font-family: "KAIA Century"; src: url("assets/fonts/CenturyGothic.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "KAIA Century"; src: url("assets/fonts/CenturyGothic-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "KAIA Script"; src: url("assets/fonts/Chandrawinata-Italic.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Allura"; src: url("assets/fonts/Allura-Speak.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "GE SS Two"; src: url("assets/fonts/GESSTwo-Light.otf") format("opentype"); font-weight: 300; font-display: swap; }
 @font-face { font-family: "GE SS Two"; src: url("assets/fonts/GESSTwo-Medium.otf") format("opentype"); font-weight: 400 600; font-display: swap; }
 @font-face { font-family: "GE SS Two"; src: url("assets/fonts/GESSTwo-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
@@ -159,11 +158,8 @@ h2 { font-family: var(--display); font-size: clamp(2rem, 4.2vw, 3.4rem); line-he
 .services-head { margin-bottom: clamp(20px, 3vh, 32px); }
 .services-head h2 { color: #bca585; }
 .services-head h2 .script { color: inherit; }
-.services.has-motion .services-head h2 { color: #fff; }
-.services.has-motion .services-head h2.is-arrived { animation: servicesTitleColor .9s ease both; }
-@keyframes servicesTitleColor {
-  0%, 33.333% { color: #fff; }
-  100% { color: #bca585; }
+.services-head .ltr.is-filling {
+  background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
 .arch-box { position: relative; margin: 0 auto; }
 .arch-wrap { position: relative; width: 100%; aspect-ratio: 1 / .64; }
@@ -204,7 +200,7 @@ h2 { font-family: var(--display); font-size: clamp(2rem, 4.2vw, 3.4rem); line-he
 .next-sec p { margin: 0; font-family: var(--display); font-size: clamp(1.2rem, 2.4vw, 1.8rem); opacity: .55; }
 .svc-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; }
 .svc-sticky > .wrap { width: 100%; box-sizing: border-box; }
-.services .arch-box { width: min(100%, 1120px, calc((100vh - 200px) / .64)); }
+.services .arch-box { width: min(100%, 1120px, calc(var(--service-arch-height, calc(100vh - 234px)) / .64)); }
 .arch-wrap { overflow: hidden; }
 /* no will-change on the arches: the door is scaled up a lot and must stay sharp */
 .svc { will-change: transform, opacity; }
@@ -547,7 +543,7 @@ html[lang=ar] .bey-sub { max-width: 24em; }
 .rs-title em { font-style: normal; color: #705b3d; }
 html[lang="en"] .rs-title { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .34em .23em; }
 html[lang="en"] .rs-title em {
-  font-family: "Allura", var(--script); font-size: 1.3em; font-weight: 400; line-height: .8; letter-spacing: 0;
+  font-family: var(--script); font-size: 1.3em; font-weight: 400; line-height: .8; letter-spacing: 0;
 }
 html[lang="en"] .rs-title .rw:has(em) { padding: .3em .22em .26em; margin: -.3em -.22em -.26em; }
 .rs-lead { margin: 14px auto 0; max-width: 50ch; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.5; color: #6b6955; }
@@ -616,13 +612,19 @@ html[lang="ar"] .rs-card p { max-width: none; }
 @keyframes sgZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
 .sg-shade { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, rgba(30, 29, 20, .6), rgba(30, 29, 20, 0) 55%), linear-gradient(0deg, rgba(30, 29, 20, .35), rgba(30, 29, 20, 0) 40%); }
-.sg-tag { position: absolute; inset-inline-start: 7%; top: 50%; translate: 0 -50%; color: #fff; }
+.sg-tag {
+  position: absolute; inset-inline-start: 7%; top: max(42%, calc(var(--section-header-clearance) + 68px));
+  translate: 0 -50%; color: #fff;
+}
 .sg-tag small { display: block; font-size: .85rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 html[lang="en"] .sg-tag small {
-  font-family: var(--script); font-size: clamp(1.65rem, 2.45vw, 2.25rem); font-weight: 400;
+  font-family: var(--script); font-size: clamp(2.25rem, 3.1vw, 3.125rem); font-weight: 400;
   line-height: 1; letter-spacing: 0; text-transform: none; white-space: nowrap;
 }
-.sg-tag b { display: block; margin-top: 10px; font-family: var(--display); font-size: clamp(2.6rem, 5.4vw, 5rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+.sg-tag b {
+  display: block; margin-top: 10px; font-family: var(--display); font-size: clamp(2.6rem, 5.4vw, 5rem);
+  font-weight: 700; letter-spacing: -.04em; line-height: 1; color: #bca585; text-shadow: 0 2px 9px #1e1d14;
+}
 .sg-question { color: #bca585; text-shadow: 0 1px 3px #1e1d14, 0 0 8px rgba(30, 29, 20, .65); }
 .sg-text { position: absolute; z-index: 1; opacity: 0; }
 .sg-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: .8rem; font-weight: 700; letter-spacing: .18em; color: #8f7a5a; text-transform: uppercase; }
@@ -679,9 +681,10 @@ html.menu-open nav[data-boot-block] .logo .logo-olive { display: none !important
 
 
 /* pinned sections leave room at the top for the logo, which now stays on screen */
+:root { --section-header-clearance: calc(88px + env(safe-area-inset-top, 0px)); }
 .svc-sticky, .sec-sticky { box-sizing: border-box; }
-.svc-sticky { padding-top: clamp(48px, 6vh, 64px); }
-.sec-sticky { padding-top: clamp(56px, 8vh, 76px); }
+.svc-sticky { padding-block: var(--section-header-clearance) 16px; }
+.sec-sticky { padding-top: var(--section-header-clearance); }
 
 /* one type scale: every big section title the same size, script accents the same proportion */
 :root { --title-xl: clamp(2.4rem, 5vw, 4.4rem); }
@@ -1222,7 +1225,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
 @media (max-width: 700px) {
   .services .svc-sticky {
     height: 100svh;
-    padding-block: calc(68px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-bottom, 0px));
+    padding-block: var(--section-header-clearance) calc(24px + env(safe-area-inset-bottom, 0px));
   }
   .services-head { margin-bottom: clamp(24px, 5svh, 42px); }
   .services .arch-box {
@@ -1270,6 +1273,23 @@ html[lang=ar] .stage-bottom { direction: rtl; }
 @media (prefers-reduced-motion: reduce) {
   .card { animation: none; }
   .steps h3, .steps p, .steps .arrow { transition: none; }
+}
+@media (min-width: 1440px) {
+  :root { --wide-gutter: clamp(44px, 4vw, 96px); }
+  .intro .wrap, #story .sticky .wrap, .svc-sticky > .wrap, .bey-copy .wrap, .sec-sticky > .wrap {
+    max-width: 1760px;
+    width: calc(100% - 2 * var(--wide-gutter));
+    box-sizing: border-box;
+    padding-inline: 0;
+  }
+  #story .sticky .wrap {
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    column-gap: clamp(36px, 3.2vw, 64px);
+  }
+  #story .steps p { max-width: 34rem; }
+  .rs, .fq { padding-inline: var(--wide-gutter); }
+  .rs-cards, .fq-in { max-width: 1760px; }
+  .fq-a p { max-inline-size: 68ch; }
 }
 </style>
 
@@ -1785,9 +1805,12 @@ html[lang=ar] .stage-bottom { direction: rtl; }
   function update() {
     const scrolled = -story.getBoundingClientRect().top;
     const p = clamp(scrolled / innerHeight, 0, n - 1);   // 0 → n-1 across the section
-    const THUMB = innerWidth < 700 ? 0.18 : 0.3;         // small cards: 18% of the big one on phones, 30% on larger screens
-    const W = stage.clientWidth;
-    const Hb = Math.min(innerHeight * (innerWidth < 820 ? 0.34 : 0.52), W * 9 / 16);   // big card height, 16:9 like the videos
+    const wide = innerWidth >= 1440;
+    const thumbnail = innerWidth < 700 ? .18 : wide ? .26 : .3;
+    const stageWidth = stage.clientWidth;
+    const heightLimit = innerWidth < 820 ? .34 : wide ? .56 : .52;
+    const Hb = Math.min(innerHeight * heightLimit, stageWidth * 9 / 16);
+    const W = wide ? Math.min(stageWidth, Hb * 2) : stageWidth;
     const active = Math.round(p);
     const q = Math.max(0, p - (n - cards.length));   // the first card holds through the extra step
     cards.forEach((c, k) => {
@@ -1796,7 +1819,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
       // so the column keeps its total height and nothing jumps.
       const f = clamp(1 - Math.abs(q - k), 0, 1);
       const e = reduce ? (f > .5 ? 1 : 0) : f * f * (3 - 2 * f);   // smoothstep
-      const s = THUMB + (1 - THUMB) * e;
+      const s = thumbnail + (1 - thumbnail) * e;
       c.style.width = `${W * s}px`;
       c.style.height = `${Hb * s}px`;
       const inner = c.firstElementChild;
@@ -1852,26 +1875,50 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     .map(([s, a, b]) => [sec.querySelector(s), a, b]);
   const icons = [...sec.querySelectorAll('.svc')];
   const rank = [0, 1, 2, 2, 1, 0];          // outer pair first, then middle, then inner
-  // The heading letters rise as the section comes in.
   const h = sec.querySelector('.services-head h2');
   const label = h.textContent.trim();
+  const rtl = document.documentElement.dir === 'rtl';
   h.textContent = '';
   h.setAttribute('aria-label', label);
   const letters = [];
-  label.split(' ').forEach((w, wi, arr) => {
-    const o = document.createElement('span');
-    o.className = 'split-word';
-    o.setAttribute('aria-hidden', 'true');
-    (window.SITE_LANG === 'ar' || w === h.dataset.accent ? [w] : [...w]).forEach(ch => { const l = document.createElement('span'); l.className = 'ltr' + (w === h.dataset.accent ? ' script' : ''); l.textContent = ch; o.appendChild(l); letters.push(l); });
-    h.append(o, wi < arr.length - 1 ? ' ' : '');
+  let letterCount = 0;
+  label.split(' ').forEach((word, index, words) => {
+    const outer = document.createElement('span');
+    outer.className = 'split-word';
+    outer.setAttribute('aria-hidden', 'true');
+    const script = word === h.dataset.accent;
+    // Keep connected words shaped as a single run while their color advances one letter at a time.
+    (rtl || script ? [word] : [...word]).forEach(text => {
+      const el = document.createElement('span');
+      el.className = 'ltr' + (script ? ' script' : '');
+      el.textContent = text;
+      const length = [...text].length;
+      letters.push({ el, start: letterCount, length });
+      letterCount += length;
+      outer.append(el);
+    });
+    h.append(outer, index < words.length - 1 ? ' ' : '');
   });
-  const letterStagger = .035, letterRevealEnd = .62;
-  const titleRevealEnd = letterRevealEnd + Math.max(0, letters.length - 1) * letterStagger;
+  const muted = [168, 154, 127], white = [255, 255, 255], gold = [188, 165, 133];
+  const blend = (from, to, progress) =>
+    `rgb(${from.map((value, i) => Math.round(value + (to[i] - value) * progress)).join(', ')})`;
+  const mutedColor = blend(muted, white, 0);
   const head = sec.querySelector('.services-head');
+  const stage = head.closest('.svc-sticky');
   const eyebrow = head.querySelector('.eyebrow');
   const door = parts[3][0], leaf = door.firstElementChild, archWrap = door.parentElement;
   eyebrow.classList.remove('fade', 'reveal-wait');
   let shortStart = null, shortFrame = 0;
+
+  function fitArch() {
+    if (phone.matches) return;
+    const frame = getComputedStyle(stage);
+    const title = getComputedStyle(head);
+    const available = stage.clientHeight - parseFloat(frame.paddingTop) - parseFloat(frame.paddingBottom)
+      - head.offsetHeight - parseFloat(title.marginBottom);
+    stage.style.setProperty('--service-arch-height', `${Math.max(1, available - 1)}px`);
+  }
+
   function update() {
     const r = sec.getBoundingClientRect();
     const reduce = motion.matches, mobile = phone.matches, short = shortPhone.matches;
@@ -1880,12 +1927,10 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     let p = reduce ? 1 : clamp(raw / .42, 0, 1);
     const q = reduce ? 1 : clamp((innerHeight - r.top) / innerHeight, 0, 1);
     const heading = h.getBoundingClientRect();
-    sec.classList.toggle('has-motion', !reduce);
-    if (reduce || heading.bottom <= 0 || heading.top >= innerHeight) {
-      h.classList.remove('is-arrived');
-    } else if (q >= titleRevealEnd && heading.top >= 0 && heading.bottom <= innerHeight) {
-      h.classList.add('is-arrived');
-    }
+    const stageTop = stage.getBoundingClientRect().top;
+    const entryRange = Math.max(1, innerHeight - (heading.top - stageTop));
+    const letterProgress = clamp(((innerHeight - heading.top) / entryRange - .08) / .76, 0, 1) * letterCount;
+    const goldProgress = reduce ? 1 : seg(-r.top, short ? 12 : innerHeight * .04, short ? 56 : innerHeight * .2);
 
     // Short phones keep the section in the page flow and play its build as the arch comes into view.
     if (reduce || !short || r.top >= innerHeight || r.bottom <= 0) shortStart = null;
@@ -1897,10 +1942,22 @@ html[lang=ar] .stage-bottom { direction: rtl; }
         if (p < 1 && !shortFrame) shortFrame = requestAnimationFrame(() => { shortFrame = 0; update(); });
       }
     }
-    letters.forEach((l, i) => {
-      const delay = i * letterStagger;
-      const up = seg(q, .3 + delay, letterRevealEnd + delay);
-      l.style.transform = `translateY(${(1 - up) * 110}%)`;
+    letters.forEach(({ el, start, length }, i) => {
+      const up = seg(q, .3 + i * .035, .62 + i * .035);
+      el.style.transform = `translateY(${(1 - up) * 110}%)`;
+      const fill = clamp(letterProgress - start, 0, length);
+      const paintRun = goldProgress === 0 && length > 1 && fill > 0 && fill < length;
+      el.classList.toggle('is-filling', paintRun);
+      if (paintRun) {
+        const cell = Math.floor(fill);
+        const begin = cell / length * 100, end = (cell + 1) / length * 100;
+        const activeColor = blend(muted, white, ease(fill - cell));
+        const direction = rtl ? 'to left' : 'to right';
+        el.style.backgroundImage = `linear-gradient(${direction}, #fff ${begin}%, ${activeColor} ${begin}% ${end}%, ${mutedColor} ${end}%)`;
+      } else {
+        el.style.backgroundImage = '';
+      }
+      el.style.color = goldProgress > 0 ? blend(white, gold, goldProgress) : blend(muted, white, ease(fill / length));
     });
     const eb = seg(q, .2, .5);
     eyebrow.style.opacity = eb;
@@ -1942,10 +1999,13 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     head.style.transform = near ? `translateY(${-near * 30}px)` : '';
     icons.forEach(el => { if (near) { el.style.opacity = Math.min(+el.style.opacity, 1 - near); el.style.transform = `translateY(${near * 24}px)`; } });
   }
+  const resize = () => { fitArch(); update(); };
   addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
+  addEventListener('resize', resize);
   motion.addEventListener('change', update);
-  update();
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(head);
+  document.fonts?.ready.then(resize);
+  resize();
 })();
 </script>
 
@@ -3577,37 +3637,31 @@ return {};
   const lines = [...sec.querySelectorAll('.bey-title .bl > span')];
   if (AR) { lines[0].textContent = 'ادخل'; lines[1].textContent = 'إلى عالمنا'; }
 
-  // one picture per brand, taking turns between sectors so the stream is varied
-  const IMG = /\.(jpe?g|png|webp)$/i;
-  const previewCovers = { allure: 'assets/work/allure/social-2.jpg' };
-  const bySec = {};
-  C.forEach(c => {
-    const src = previewCovers[c.id] || (IMG.test(c.cover || '') ? c.cover : (c.items || []).find(i => IMG.test(i.src))?.src);
-    const key = kaiaSectorKey(c.sector);
-    if (src) (bySec[key] = bySec[key] || []).push({ id: c.id, name: c.name, src });
-  });
-  const lists = Object.values(bySec), items = [];
-  for (let k = 0; items.length < 20 && lists.some(l => l.length); k++) { const l = lists[k % lists.length]; if (l.length) items.push(l.shift()); }
-  if (!items.length) {   // no client data (preview page): sector tiles stand in for the work
-    for (const { cover, label } of [...KAIA_SECTORS, ...KAIA_SECTORS]) items.push({ key: cover, label: label[AR ? 1 : 0] });
-  }
-
+  const items = [
+    ['bebeto', 'bebeto-teethos.jpg'],
+    ['eti', 'eti-tutku.jpg'],
+    ['riders', 'riders-tennis.jpg'],
+    ['bebeto', 'bebeto-ocean-park.jpg'],
+    ['eti', 'eti-petit-beurre.jpg'],
+    ['riders', 'riders-style.jpg'],
+    ['bebeto', 'bebeto-ice-cream.jpg'],
+    ['riders', 'riders-victory.jpg'],
+  ];
   const stream = sec.querySelector('.bey-stream');
   const N = items.length;
-  const cards = items.map((it, i) => {
-    const el = document.createElement(it.id ? 'button' : 'div');
+  const cards = items.map(([clientId, filename], i) => {
+    const client = C.find(({ id }) => id === clientId);
+    const el = document.createElement(client ? 'button' : 'div');
     el.className = 'bey-card';
-    if (it.id) {
+    if (client) {
       el.type = 'button';
-      el.setAttribute('aria-label', (AR ? 'افتح أعمال ' : 'Open ') + it.name);
-      el.addEventListener('click', () => { location.hash = 'client-' + it.id; });
-      const img = document.createElement('img');
-      img.alt = ''; img.decoding = 'async'; img.draggable = false; img.dataset.src = it.src;
-      el.appendChild(img);
-    } else {
-      el.classList.add('bey-ph', 'ph-' + it.key); el.setAttribute('aria-hidden', 'true');
-      el.textContent = it.label;
+      el.setAttribute('aria-label', (AR ? 'افتح أعمال ' : 'Open ') + client.name);
+      el.addEventListener('click', () => { location.hash = 'client-' + client.id; });
     }
+    const img = document.createElement('img');
+    img.alt = ''; img.decoding = 'async'; img.draggable = false;
+    img.dataset.src = 'assets/beyond/' + filename;
+    el.append(img);
     const depth = rnd(i + 1, 1);                       // 0 = far (small, slow) .. 1 = near (big, fast)
     el.style.setProperty('--d', depth.toFixed(3));
     el.style.zIndex = 1 + Math.round(depth * 10);
@@ -3644,7 +3698,10 @@ return {};
     lines.forEach((l, i) => { const e = reduce ? 1 : seg(g, .02 + i * .045, .15 + i * .045); l.style.transform = `translateY(${(1 - e) * 110}%)`; });
     ins.forEach((el, i) => { const e = reduce ? 1 : seg(g, .07 + i * .035, .2 + i * .035); el.style.opacity = e; el.style.transform = `translateY(${(1 - e) * 18}px)`; });
     // the stream: from just below the bottom edge up and across to beyond the top edge
-    const x0 = phone ? .5 : .72, x1 = phone ? .06 : .36, spread = phone ? .2 : .17;
+    const wide = vw >= 1440;
+    const x0 = phone ? .5 : wide ? .60 : .72;
+    const x1 = phone ? .06 : wide ? .32 : .36;
+    const spread = phone ? .2 : wide ? .13 : .17;
     cards.forEach((c, i) => {
       const u = reduce ? .12 + .76 * (i / N) : (g - c.start) / c.dur;
       if (u < -.02 || u > 1.02) { if (c.vis) { c.el.style.visibility = 'hidden'; c.vis = false; } return; }
