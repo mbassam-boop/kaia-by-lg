@@ -572,21 +572,49 @@ html[lang="en"] .rs-title .rw:has(em) { padding: .3em .22em .26em; margin: -.3em
 .rs-card { opacity: 0; transform: translateY(40px); transition: opacity .8s, transform .9s cubic-bezier(.2, .75, .2, 1); }
 .rs-card.in { opacity: 1; transform: none; }
 .rs-card:nth-child(2) { transition-delay: .12s; } .rs-card:nth-child(3) { transition-delay: .24s; }
-.rs-gallery { display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
-  gap: 4px; aspect-ratio: 1.2; overflow: hidden; border-radius: 8px; background: #bca585; }
-.rs-gallery--placements .rs-photo:first-child { grid-column: 1 / -1; }
-.rs-gallery--paid { background: #353425; }
-.rs-photo { display: block; padding: 0; border: 0; min-width: 0; min-height: 0; overflow: hidden; background: #242424; cursor: zoom-in; }
+.rs-gallery { position: relative; isolation: isolate; aspect-ratio: 1.2; overflow: hidden; border-radius: 6px; }
+.rs-gallery::after { content: ""; position: absolute; inset: 0; opacity: .16; pointer-events: none; z-index: 6;
+  background-image: radial-gradient(rgba(255, 255, 255, .8) 1px, transparent 1px); background-size: 4px 4px; mix-blend-mode: overlay; }
+.rs-gallery--bus { background: #bca585; }
+.rs-gallery--paid { background: #9fad94; }
+.rs-gallery--outdoor { background: #575241; }
+.rs-gallery-frame { position: absolute; z-index: 2; }
+.rs-photo { display: block; position: absolute; padding: 0; border: 0; overflow: hidden; background: #242424; cursor: zoom-in; }
 .rs-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%;
   -webkit-user-drag: none; user-select: none; pointer-events: none; }
-.rs-gallery--paid img { object-fit: contain; }
-.rs-photo:focus-visible { position: relative; z-index: 1; outline: 3px solid #f2f0e5; outline-offset: -4px; }
+.rs-photo:focus-visible { outline: 3px solid #f2f0e5; outline-offset: -4px; }
 @media (hover: hover) { .rs-photo:hover img { filter: brightness(1.09); } }
-.rs-gallery.is-rotating { display: block; position: relative; isolation: isolate; }
-.rs-gallery.is-rotating .rs-photo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .65s ease; }
-.rs-gallery.is-rotating .rs-photo.is-current { opacity: 1; z-index: 1; pointer-events: auto; }
-.rs-gallery.is-rotating .rs-photo img { transform: scale(1.04); transition: transform .9s ease; }
-.rs-gallery.is-rotating .rs-photo.is-current img, .rs-gallery--paid.is-rotating .rs-photo img { transform: none; }
+
+.rs-gallery--bus .rs-gallery-frame { inset: 0; }
+.rs-gallery--bus .rs-photo { border-radius: 6px; box-shadow: 0 22px 40px -18px rgba(40, 30, 15, .55);
+  transition: left .7s ease, top .7s ease, width .7s ease, height .7s ease, rotate .7s ease;
+  animation: rsFloat 7s ease-in-out infinite paused; }
+.rs-gallery--bus .rs-photo:nth-child(2) { animation-delay: -2s; }
+.rs-gallery--bus .rs-photo:nth-child(3) { animation-delay: -4s; }
+.rs-gallery--bus .rs-photo[data-slot="0"] { left: 6%; top: 14%; width: 44%; height: 66%; rotate: -2deg; z-index: 1; }
+.rs-gallery--bus .rs-photo[data-slot="1"] { left: 40%; top: 8%; width: 40%; height: 53%; rotate: 2deg; z-index: 2; }
+.rs-gallery--bus .rs-photo[data-slot="2"] { left: 56%; top: 48%; width: 38%; height: 40%; rotate: -1deg; z-index: 3; }
+.rs-gallery--bus .rs-photo:focus-visible { z-index: 4; }
+@keyframes rsFloat { 50% { transform: translateY(6px); } }
+
+.rs-gallery--paid .rs-gallery-frame, .rs-gallery--outdoor .rs-gallery-frame { left: 50%; top: 50%; translate: -50% -50%; overflow: hidden; }
+.rs-gallery--paid .rs-gallery-frame { height: 84%; aspect-ratio: 9 / 16; border-radius: 22px; background: #242424;
+  box-shadow: 0 0 0 6px #f6f2ea, 0 30px 50px -20px rgba(20, 25, 15, .6); }
+.rs-gallery--paid .rs-photo img { object-fit: contain; }
+.rs-gallery--outdoor .rs-gallery-frame { width: 32%; aspect-ratio: .78; border-radius: 999px 999px 10px 10px; background: #575241;
+  box-shadow: 0 0 0 5px #575241, 0 24px 44px -16px rgba(0, 0, 0, .6); }
+.rs-gallery:not(.rs-gallery--bus) .rs-photo { inset: 0; width: 100%; height: 100%; }
+.rs-gallery:not(.rs-gallery--bus, .is-rotating) .rs-photo:not(:first-child) { display: none; }
+.rs-gallery.is-rotating:not(.rs-gallery--bus) .rs-photo { opacity: 0; pointer-events: none; transition: opacity .65s ease; }
+.rs-gallery.is-rotating:not(.rs-gallery--bus) .rs-photo.is-current { opacity: 1; z-index: 1; pointer-events: auto; }
+
+.rs-gallery-track { position: absolute; top: 50%; left: 0; translate: 0 -50%; display: flex; width: max-content; direction: ltr;
+  pointer-events: none; animation: rsGlide 18s linear infinite paused; }
+.rs-gallery-track > div { display: flex; gap: 10px; padding-right: 10px; }
+.rs-gallery-track img { display: block; width: clamp(64px, 6vw, 92px); aspect-ratio: .9; object-fit: cover; object-position: center 45%;
+  border-radius: 6px; opacity: .85; user-select: none; }
+@keyframes rsGlide { to { transform: translateX(-50%); } }
+html:not(.lb-open, .ov-open) .rs-gallery.is-playing :is(.rs-gallery-track, .rs-photo) { animation-play-state: running; }
 .rs-gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
 .rs-slide-dots { display: flex; align-items: center; }
 .rs-gallery-controls button { border: 0; min-height: 40px; padding: 0; background: transparent; color: var(--ink); cursor: pointer; }
@@ -603,7 +631,7 @@ html[lang="ar"] .rs-card p { max-width: none; }
 @media (max-width: 860px) { .rs-cards { grid-template-columns: 1fr; gap: 44px; max-width: 560px; } }
 @media (prefers-reduced-motion: reduce) {
   .rs-card { opacity: 1; transform: none; transition: none; }
-  .rs-gallery.is-rotating .rs-photo, .rs-gallery.is-rotating .rs-photo img { transition: none; }
+  #results .rs-gallery .rs-photo, #results .rs-gallery-track { transition: none; animation: none; }
 }
 
 /* service icons: just the icon, no white tile behind it */
@@ -1530,49 +1558,55 @@ html[lang=ar] .stage-bottom { direction: rtl; }
   </div>
   <div class="rs-cards">
     <article class="rs-card">
-      <div class="rs-gallery rs-gallery--placements" role="group" aria-labelledby="rs-bus-title">
-        <button type="button" class="rs-photo" aria-haspopup="dialog">
-          <img src="assets/results/freez-bus-blue-front.jpg" alt="Blue Freez Mix bus wrap with three bottles" data-alt-ar="تصميم أزرق على حافلة فريز ميكس يعرض ثلاث عبوات" loading="lazy" decoding="async">
-        </button>
-        <button type="button" class="rs-photo" aria-haspopup="dialog">
-          <img src="assets/results/freez-bus-strawberry.jpg" alt="Freez Mix strawberry summer bus wrap" data-alt-ar="تصميم صيفي بنكهة الفراولة على حافلة فريز ميكس" loading="lazy" decoding="async">
-        </button>
-        <button type="button" class="rs-photo" aria-haspopup="dialog">
-          <img src="assets/results/freez-bus-blue-rear.jpg" alt="Rear view of the blue Freez Mix bus wrap" data-alt-ar="منظر خلفي للتصميم الأزرق على حافلة فريز ميكس" loading="lazy" decoding="async">
-        </button>
+      <div class="rs-gallery rs-gallery--bus" role="group" aria-labelledby="rs-bus-title">
+        <div class="rs-gallery-frame">
+          <button type="button" class="rs-photo" data-slot="0" aria-haspopup="dialog">
+            <img src="assets/results/freez-bus-blue-front.jpg" alt="Blue Freez Mix bus wrap with three bottles" data-alt-ar="تصميم أزرق على حافلة فريز ميكس يعرض ثلاث عبوات" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="rs-photo" data-slot="1" aria-haspopup="dialog">
+            <img src="assets/results/freez-bus-strawberry.jpg" alt="Freez Mix strawberry summer bus wrap" data-alt-ar="تصميم صيفي بنكهة الفراولة على حافلة فريز ميكس" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="rs-photo" data-slot="2" aria-haspopup="dialog">
+            <img src="assets/results/freez-bus-blue-rear.jpg" alt="Rear view of the blue Freez Mix bus wrap" data-alt-ar="منظر خلفي للتصميم الأزرق على حافلة فريز ميكس" loading="lazy" decoding="async">
+          </button>
+        </div>
       </div>
       <h3 id="rs-bus-title">Freez Mix Bus Campaign</h3>
       <p>Full bus wraps carried the Freez Mix summer campaign into the streets, with bold bottle artwork and Arabic copy about refreshment.</p>
     </article>
     <article class="rs-card">
       <div class="rs-gallery rs-gallery--paid" role="group" aria-labelledby="rs-paid-title">
-        <button type="button" class="rs-photo" aria-haspopup="dialog">
-          <img src="assets/results/paid-messaging-campaigns.jpg" alt="Three campaigns showing messaging results and costs" data-alt-ar="نتائج المحادثات وتكاليفها في ثلاث حملات إعلانية" loading="lazy" decoding="async">
-        </button>
-        <button type="button" class="rs-photo" aria-haspopup="dialog">
-          <img src="assets/results/paid-traffic-awareness-engagement.jpg" alt="Traffic, awareness and engagement campaign results" data-alt-ar="نتائج حملات الزيارات والوعي والتفاعل" loading="lazy" decoding="async">
-        </button>
-        <button type="button" class="rs-photo" aria-haspopup="dialog">
-          <img src="assets/results/paid-messaging-183.jpg" alt="Engagement campaign with 183 conversations started" data-alt-ar="حملة تفاعل بدأت من خلالها 183 محادثة" loading="lazy" decoding="async">
-        </button>
-        <button type="button" class="rs-photo" aria-haspopup="dialog">
-          <img src="assets/results/paid-messaging-186.jpg" alt="Engagement campaign with 186 conversations started" data-alt-ar="حملة تفاعل بدأت من خلالها 186 محادثة" loading="lazy" decoding="async">
-        </button>
+        <div class="rs-gallery-frame">
+          <button type="button" class="rs-photo" aria-haspopup="dialog">
+            <img src="assets/results/paid-messaging-campaigns.jpg" alt="Three campaigns showing messaging results and costs" data-alt-ar="نتائج المحادثات وتكاليفها في ثلاث حملات إعلانية" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="rs-photo" aria-haspopup="dialog">
+            <img src="assets/results/paid-traffic-awareness-engagement.jpg" alt="Traffic, awareness and engagement campaign results" data-alt-ar="نتائج حملات الزيارات والوعي والتفاعل" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="rs-photo" aria-haspopup="dialog">
+            <img src="assets/results/paid-messaging-183.jpg" alt="Engagement campaign with 183 conversations started" data-alt-ar="حملة تفاعل بدأت من خلالها 183 محادثة" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="rs-photo" aria-haspopup="dialog">
+            <img src="assets/results/paid-messaging-186.jpg" alt="Engagement campaign with 186 conversations started" data-alt-ar="حملة تفاعل بدأت من خلالها 186 محادثة" loading="lazy" decoding="async">
+          </button>
+        </div>
       </div>
       <h3 id="rs-paid-title">Paid Campaign Results</h3>
       <p>One messaging campaign started 649 conversations at $0.19 per conversation. A separate awareness campaign reached 48,815 people.</p>
     </article>
     <article class="rs-card">
-      <div class="rs-gallery rs-gallery--placements" role="group" aria-labelledby="rs-outdoor-title">
-        <button type="button" class="rs-photo" aria-haspopup="dialog">
-          <img src="assets/results/freez-bridge-banner.jpg" alt="Freez Mix flavor banner on a pedestrian bridge" data-alt-ar="إعلان نكهات فريز ميكس على جسر للمشاة" loading="lazy" decoding="async">
-        </button>
-        <button type="button" class="rs-photo" aria-haspopup="dialog">
-          <img src="assets/results/freez-roadside-billboard.jpg" alt="Blue Freez Mix summer billboard beside the road" data-alt-ar="لوحة صيفية زرقاء لفريز ميكس على جانب الطريق" loading="lazy" decoding="async">
-        </button>
-        <button type="button" class="rs-photo" aria-haspopup="dialog">
-          <img src="assets/results/freez-storefront-wrap.jpg" alt="Colorful Freez Mix graphics across a storefront" data-alt-ar="تصاميم فريز ميكس الملوّنة على واجهة متجر" loading="lazy" decoding="async">
-        </button>
+      <div class="rs-gallery rs-gallery--outdoor" role="group" aria-labelledby="rs-outdoor-title">
+        <div class="rs-gallery-frame">
+          <button type="button" class="rs-photo" aria-haspopup="dialog">
+            <img src="assets/results/freez-bridge-banner.jpg" alt="Freez Mix flavor banner on a pedestrian bridge" data-alt-ar="إعلان نكهات فريز ميكس على جسر للمشاة" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="rs-photo" aria-haspopup="dialog">
+            <img src="assets/results/freez-roadside-billboard.jpg" alt="Blue Freez Mix summer billboard beside the road" data-alt-ar="لوحة صيفية زرقاء لفريز ميكس على جانب الطريق" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="rs-photo" aria-haspopup="dialog">
+            <img src="assets/results/freez-storefront-wrap.jpg" alt="Colorful Freez Mix graphics across a storefront" data-alt-ar="تصاميم فريز ميكس الملوّنة على واجهة متجر" loading="lazy" decoding="async">
+          </button>
+        </div>
       </div>
       <h3 id="rs-outdoor-title">Freez Mix Outdoor Placements</h3>
       <p>Freez Mix appeared on a roadside billboard, a pedestrian bridge banner and a storefront wrap.</p>
@@ -2325,6 +2359,23 @@ const kaiaSectorKey = key => KAIA_SECTOR_ALIASES.get(key) ?? key;
   const resultsMotion = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.rs-gallery').forEach((gallery, galleryIndex) => {
     const photos = [...gallery.querySelectorAll('.rs-photo')];
+    const collage = gallery.classList.contains('rs-gallery--bus');
+    if (gallery.classList.contains('rs-gallery--outdoor')) {
+      const track = document.createElement('div');
+      track.className = 'rs-gallery-track';
+      track.setAttribute('aria-hidden', 'true');
+      const strip = document.createElement('div');
+      // Keep the rail filled throughout the loop, even in the widest cards.
+      for (const photo of [...photos, ...photos, ...photos]) {
+        const img = new Image();
+        img.alt = '';
+        img.loading = 'lazy';
+        img.src = photo.querySelector('img').getAttribute('src');
+        strip.append(img);
+      }
+      track.append(strip, strip.cloneNode(true));
+      gallery.prepend(track);
+    }
     const title = document.getElementById(gallery.getAttribute('aria-labelledby')).textContent;
     const card = gallery.closest('.rs-card');
     const controls = document.createElement('div');
@@ -2364,8 +2415,11 @@ const kaiaSectorKey = key => KAIA_SECTOR_ALIASES.get(key) ?? key;
       current = index;
       photos.forEach((photo, i) => {
         const active = i === current;
-        photo.inert = !active;
-        photo.setAttribute('aria-hidden', String(!active));
+        if (collage) photo.dataset.slot = (i - current + photos.length) % photos.length;
+        else {
+          photo.inert = !active;
+          photo.setAttribute('aria-hidden', String(!active));
+        }
         photo.classList.toggle('is-current', active);
         if (active) selectors[i].setAttribute('aria-current', 'true');
         else selectors[i].removeAttribute('aria-current');
@@ -2375,7 +2429,9 @@ const kaiaSectorKey = key => KAIA_SECTOR_ALIASES.get(key) ?? key;
     function schedule() {
       clearTimeout(timer);
       const reading = card.matches(':focus-within') && document.activeElement !== playback;
-      if (!visible || paused || hovered || reading || resultsMotion.matches || document.hidden) return;
+      const playing = visible && !paused && !hovered && !reading && !resultsMotion.matches && !document.hidden;
+      gallery.classList.toggle('is-playing', playing);
+      if (!playing) return;
       timer = setTimeout(() => {
         if (lb.hidden && !document.documentElement.classList.contains('ov-open')) show((current + 1) % photos.length);
         schedule();
