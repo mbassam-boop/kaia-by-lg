@@ -3325,11 +3325,11 @@ window.KAIA_CLIENTS = [
  }
 ];
 window.KAIA_SECTOR_COVERS = {
- "beauty": "assets/sectors/beauty.jpg?v=2",
- "food": "assets/sectors/food.jpg?v=2",
- "medical": "assets/sectors/medical.jpg?v=2",
+ "beauty": "assets/sectors/beauty.png",
+ "food": "assets/sectors/food.png",
+ "medical": "assets/sectors/medical.png",
  "other": "assets/work/anwar-aldallah/branding-1.jpg",
- "education": "assets/sectors/education.jpg?v=2",
- "hospitality": "assets/sectors/hospitality.jpg?v=2",
- "industrial": "assets/sectors/industrial.jpg?v=2"
+ "education": "assets/sectors/education.png",
+ "hospitality": "assets/sectors/service-travel.png",
+ "industrial": "assets/sectors/business-retail.png"
 };

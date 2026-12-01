@@ -482,7 +482,7 @@ img, video, svg image, canvas { -webkit-user-drag: none; user-select: none; -web
 .post img, .post video, .sec-img, .logo-tile img, .stk-media img, .card video, .final-image { pointer-events: none; }
 
 /* ===== After the door: "Step into our world", real work streaming out of the doorway ===== */
-.beyond { --cream: #f2f0e5; --ink: #353425; position: relative; height: 300vh; margin-top: -100vh; z-index: 2; color: var(--ink); }
+.beyond { --cream: #f2f0e5; --ink: #353425; position: relative; height: var(--beyond-scroll-height, 300vh); margin-top: -100vh; z-index: 2; color: var(--ink); }
 .bey-sticky { position: sticky; top: 0; height: 100vh; }
 /* while the door light fills the screen the scene is pinned in place (fixed), so it never slides in as a panel */
 .bey-sticky.is-early { position: fixed; left: 0; right: 0; top: 0; }
@@ -511,6 +511,16 @@ html[lang=ar] .bey-sub { max-width: 24em; }
   .bey-title { font-size: clamp(2.5rem, 12.5vw, 3.4rem); }
   .bey-sub { margin: 12px 0 18px; font-size: .98rem; }
   .bey-card { width: min(calc(36vw + var(--d) * 18vw), 56vh); border-radius: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beyond { height: auto; margin-top: 0; }
+  .bey-sticky { position: relative; height: auto; }
+  .bey-stage { position: relative; display: flex; flex-direction: column; padding-block: clamp(90px, 12vh, 130px) 48px; }
+  .bey-copy { position: relative; inset: auto; translate: none; order: -1; }
+  .bey-stream { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+    gap: clamp(12px, 2vw, 24px); width: min(calc(100% - 32px), 1240px); margin: 12px auto 0; }
+  .bey-card { position: relative; width: 100%; visibility: visible; will-change: auto; }
 }
 
 /* sectors now follow the scene above instead of sliding over the door */
@@ -1016,7 +1026,7 @@ html[dir="rtl"] .cx-tw::after { background: linear-gradient(270deg, #353425 0%, 
   .cx-write .ct-actions { margin-top: 6px; gap: 8px; }
 }
 
-/* sector cards with a real piece of work behind them */
+/* sector card artwork and label overlay */
 .sec-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ph.on-img { background: linear-gradient(to top, rgba(30, 29, 20, .72), rgba(30, 29, 20, 0) 38%); place-content: end start; justify-items: start;
   padding: clamp(16px, 3vw, 32px); gap: 8px; }
@@ -1664,7 +1674,7 @@ html[lang=ar] .stage-bottom { direction: rtl; }
 
 
 
-<script src="clients.js"></script>
+<script src="clients.js?v=sector-covers"></script>
 <script>
 // Language: English by default, Arabic when chosen from the menu. The choice is kept for the next visit.
 (() => {
@@ -1902,7 +1912,25 @@ html[lang=ar] .stage-bottom { direction: rtl; }
   const muted = [168, 154, 127], white = [255, 255, 255], gold = [188, 165, 133];
   const blend = (from, to, progress) =>
     `rgb(${from.map((value, i) => Math.round(value + (to[i] - value) * progress)).join(', ')})`;
-  const mutedColor = blend(muted, white, 0);
+  const fadeLetters = 3;
+  const direction = rtl ? 'to left' : 'to right';
+  let lastPaintProgress, lastPaintTarget;
+  function paintLetters(progress, from, to) {
+    if (progress === lastPaintProgress && to === lastPaintTarget) return;
+    lastPaintProgress = progress;
+    lastPaintTarget = to;
+    const cursor = progress * (letterCount + fadeLetters - 1);
+    letters.forEach(({ el, start, length }) => {
+      const colors = Array.from({ length }, (_, i) => blend(from, to, clamp((cursor - start - i) / fadeLetters, 0, 1)));
+      const sharedColor = colors[0];
+      const paintRun = colors.some(color => color !== sharedColor);
+      el.classList.toggle('is-filling', paintRun);
+      el.style.color = sharedColor;
+      el.style.backgroundImage = paintRun
+        ? `linear-gradient(${direction}, ${colors.map((color, i) => `${color} ${(i + .5) / length * 100}%`).join(', ')})`
+        : '';
+    });
+  }
   const head = sec.querySelector('.services-head');
   const stage = head.closest('.svc-sticky');
   const eyebrow = head.querySelector('.eyebrow');
@@ -1928,9 +1956,14 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     const q = reduce ? 1 : clamp((innerHeight - r.top) / innerHeight, 0, 1);
     const heading = h.getBoundingClientRect();
     const stageTop = stage.getBoundingClientRect().top;
-    const entryRange = Math.max(1, innerHeight - (heading.top - stageTop));
-    const letterProgress = clamp(((innerHeight - heading.top) / entryRange - .08) / .76, 0, 1) * letterCount;
-    const goldProgress = reduce ? 1 : seg(-r.top, short ? 12 : innerHeight * .04, short ? 56 : innerHeight * .2);
+    const headingInset = heading.top - stageTop;
+    const entryRange = Math.max(1, innerHeight - headingInset);
+    const whiteProgress = clamp(((innerHeight - heading.top) / entryRange - .25) / .66, 0, 1);
+    const goldStart = innerHeight * (short ? .025 : .07);
+    const goldEnd = short
+      ? Math.min(innerHeight * .29, Math.max(goldStart + 70, headingInset - 18))
+      : innerHeight * .55;
+    const goldProgress = reduce ? 1 : clamp((-r.top - goldStart) / (goldEnd - goldStart), 0, 1);
 
     // Short phones keep the section in the page flow and play its build as the arch comes into view.
     if (reduce || !short || r.top >= innerHeight || r.bottom <= 0) shortStart = null;
@@ -1942,23 +1975,12 @@ html[lang=ar] .stage-bottom { direction: rtl; }
         if (p < 1 && !shortFrame) shortFrame = requestAnimationFrame(() => { shortFrame = 0; update(); });
       }
     }
-    letters.forEach(({ el, start, length }, i) => {
-      const up = seg(q, .3 + i * .035, .62 + i * .035);
+    letters.forEach(({ el }, i) => {
+      const up = seg(q, .16 + i * .028, .52 + i * .028);
       el.style.transform = `translateY(${(1 - up) * 110}%)`;
-      const fill = clamp(letterProgress - start, 0, length);
-      const paintRun = goldProgress === 0 && length > 1 && fill > 0 && fill < length;
-      el.classList.toggle('is-filling', paintRun);
-      if (paintRun) {
-        const cell = Math.floor(fill);
-        const begin = cell / length * 100, end = (cell + 1) / length * 100;
-        const activeColor = blend(muted, white, ease(fill - cell));
-        const direction = rtl ? 'to left' : 'to right';
-        el.style.backgroundImage = `linear-gradient(${direction}, #fff ${begin}%, ${activeColor} ${begin}% ${end}%, ${mutedColor} ${end}%)`;
-      } else {
-        el.style.backgroundImage = '';
-      }
-      el.style.color = goldProgress > 0 ? blend(white, gold, goldProgress) : blend(muted, white, ease(fill / length));
     });
+    if (goldProgress > 0) paintLetters(goldProgress, white, gold);
+    else paintLetters(whiteProgress, muted, white);
     const eb = seg(q, .2, .5);
     eyebrow.style.opacity = eb;
     eyebrow.style.transform = `translateY(${(1 - eb) * 16}px)`;
@@ -2361,7 +2383,7 @@ const kaiaSectorKey = key => KAIA_SECTOR_ALIASES.get(key) ?? key;
 </script>
 
 <script>
-// Sector cards: show a real piece of work from that sector when clients.js provides one
+// Sector cards use the covers supplied by clients.js.
 (() => {
   const C = window.KAIA_SECTOR_COVERS;
   if (!C) return;
@@ -2370,9 +2392,6 @@ const kaiaSectorKey = key => KAIA_SECTOR_ALIASES.get(key) ?? key;
     const k = KAIA_SECTORS[i].cover;
     if (!C[k]) return;
     const img = new Image(); img.src = C[k]; img.alt = ''; img.className = 'sec-img'; img.decoding = 'async';
-    // which part of the square picture to keep when it fills the wide card
-    const FOCUS = { industrial: '50% 22%' };
-    if (FOCUS[k]) img.style.objectPosition = FOCUS[k];
     card.prepend(img); ph.classList.add('on-img');
   });
 })();
@@ -3638,17 +3657,43 @@ return {};
   if (AR) { lines[0].textContent = 'ادخل'; lines[1].textContent = 'إلى عالمنا'; }
 
   const items = [
+    ['freez', 'freez-lemon-mint.jpg'],
+    ['white-hall', 'white-hall-wedding.jpg'],
     ['bebeto', 'bebeto-teethos.jpg'],
+    ['neat', 'neat-clinic-green.jpg'],
+    ['jordan-view-hotel', 'jordan-view-hotel-stay.jpg'],
+    ['brand-3', 'omani-salad.jpg'],
     ['eti', 'eti-tutku.jpg'],
+    ['glow-bright', 'glow-bright-red.jpg'],
+    ['anwar-aldallah', 'anwar-aldallah-china.jpg'],
+    ['revival', 'revival-coffee.jpg'],
     ['riders', 'riders-tennis.jpg'],
+    ['jordan-view-hotel', 'jo-garden-dining.jpg'],
+    ['maria', 'maria-perfume.jpg'],
+    ['brand-5', 'ajyal-gray-pipe.jpg'],
+    ['freez', 'freez-green-arch.jpg'],
+    ['brand-2', 'taq-hanak-football.jpg'],
     ['bebeto', 'bebeto-ocean-park.jpg'],
+    ['white-hall', 'white-hall-night.jpg'],
+    ['brand-3', 'omani-rice.jpg'],
+    ['maria', 'maria-mothers-day.jpg'],
     ['eti', 'eti-petit-beurre.jpg'],
+    ['neat', 'neat-clinic-cream.jpg'],
+    ['freez', 'freez-taste-the-vibe.jpg'],
+    ['brand-5', 'ajyal-orange-pipes.jpg'],
+    ['revival', 'revival-honey.jpg'],
     ['riders', 'riders-style.jpg'],
+    ['suntop', 'suntop-one-piece.jpg'],
+    ['brand-2', 'taq-hanak-shisha.jpg'],
+    ['anwar-aldallah', 'anwar-aldallah-signage.jpg'],
+    ['brand-3', 'omani-pizza.jpg'],
     ['bebeto', 'bebeto-ice-cream.jpg'],
+    ['brand-3', 'omani-radio.jpg'],
     ['riders', 'riders-victory.jpg'],
   ];
   const stream = sec.querySelector('.bey-stream');
-  const N = items.length;
+  const interval = .74 / items.length;
+  const duration = clamp(interval * 9.5, .19, .3);
   const cards = items.map(([clientId, filename], i) => {
     const client = C.find(({ id }) => id === clientId);
     const el = document.createElement(client ? 'button' : 'div');
@@ -3660,23 +3705,26 @@ return {};
     }
     const img = document.createElement('img');
     img.alt = ''; img.decoding = 'async'; img.draggable = false;
-    img.dataset.src = 'assets/beyond/' + filename;
+    const src = 'assets/beyond/' + filename;
+    if (reduce) { img.loading = 'lazy'; img.src = src; }
     el.append(img);
-    const depth = rnd(i + 1, 1);                       // 0 = far (small, slow) .. 1 = near (big, fast)
+    const depth = rnd(i + 1, 1);
     el.style.setProperty('--d', depth.toFixed(3));
-    el.style.zIndex = 1 + Math.round(depth * 10);
     stream.appendChild(el);
-    return { el, depth, lane: rnd(i + 1, 2) * 2 - 1, rot: (rnd(i + 1, 3) * 2 - 1) * 7,
-             start: .03 + i / N * .74, dur: .36 - depth * .1, vis: false, w: 0, h: 0 };
+    return { el, img, src, depth, lane: rnd(i + 1, 2) * 2 - 1, rot: (rnd(i + 1, 3) * 2 - 1) * 7,
+             start: .03 + i * interval, dur: duration * (.94 + depth * .12), vis: false, w: 0, h: 0 };
   });
+  if (reduce) return;
+  sec.style.setProperty('--beyond-scroll-height', Math.max(300, cards.length * 11) + 'vh');
 
-  // load the pictures once the visitor is on the services section, so they are ready when the door opens
-  const load = () => cards.forEach(c => { const im = c.el.querySelector('img'); if (im && !im.src) im.src = im.dataset.src; });
+  // Preload the first cards near the door and cue the others as their scroll positions approach.
+  const load = ({ img, src }) => { if (!img.hasAttribute('src')) img.src = src; };
+  const loadFirst = () => cards.slice(0, 5).forEach(load);
   const svc = document.getElementById('services');
   if ('IntersectionObserver' in window && svc) {
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { load(); io.disconnect(); } }, { rootMargin: '0px 0px 100% 0px' });
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadFirst(); io.disconnect(); } }, { rootMargin: '0px 0px 100% 0px' });
     io.observe(svc);
-  } else load();
+  } else loadFirst();
 
   const copy = sec.querySelector('.bey-copy');
   const ins = [...sec.querySelectorAll('.bey-in')];
@@ -3689,32 +3737,42 @@ return {};
   const pin = sec.querySelector('.bey-sticky');
   function update() {
     const r = sec.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, phone = vw <= 700;
-    // 0 when the door light has filled the screen, 1 when the sectors arrive
-    const g = clamp((vh - r.top) / r.height, 0, 1.4);
-    // until the section reaches the top, hold the scene fixed over the door light, fading in over the first steps
-    pin.classList.toggle('is-early', r.top > 0 && r.top < vh);
-    pin.style.opacity = reduce ? 1 : clamp(g / .025, 0, 1).toFixed(3);
+    const shortPhone = phone && vh <= 575;
+    const entry = clamp((vh - r.top) / r.height, 0, 1.4);
+    // The compact layout has no door zoom, so its cards start once the stage reaches the top.
+    const g = shortPhone ? clamp(-r.top / (r.height - vh), 0, 1.4) : entry;
+    // During the door transition, keep the stage fixed over the light as it fades in.
+    pin.classList.toggle('is-early', !shortPhone && r.top > 0 && r.top < vh);
+    pin.style.opacity = shortPhone ? 1 : clamp(entry / .025, 0, 1).toFixed(3);
     // heading lines rise out of the light, then the eyebrow, line and button
-    lines.forEach((l, i) => { const e = reduce ? 1 : seg(g, .02 + i * .045, .15 + i * .045); l.style.transform = `translateY(${(1 - e) * 110}%)`; });
-    ins.forEach((el, i) => { const e = reduce ? 1 : seg(g, .07 + i * .035, .2 + i * .035); el.style.opacity = e; el.style.transform = `translateY(${(1 - e) * 18}px)`; });
+    lines.forEach((l, i) => { const e = seg(entry, .02 + i * .045, .15 + i * .045); l.style.transform = `translateY(${(1 - e) * 110}%)`; });
+    ins.forEach((el, i) => { const e = seg(entry, .07 + i * .035, .2 + i * .035); el.style.opacity = e; el.style.transform = `translateY(${(1 - e) * 18}px)`; });
     // the stream: from just below the bottom edge up and across to beyond the top edge
     const wide = vw >= 1440;
     const x0 = phone ? .5 : wide ? .60 : .72;
     const x1 = phone ? .06 : wide ? .32 : .36;
-    const spread = phone ? .2 : wide ? .13 : .17;
-    cards.forEach((c, i) => {
-      const u = reduce ? .12 + .76 * (i / N) : (g - c.start) / c.dur;
+    const spread = phone ? .115 : wide ? .12 : .13;
+    cards.forEach(c => {
+      const u = (g - c.start) / c.dur;
+      if (g >= c.start - .11 && u <= 1.02) load(c);
       if (u < -.02 || u > 1.02) { if (c.vis) { c.el.style.visibility = 'hidden'; c.vis = false; } return; }
       if (!c.vis) { c.el.style.visibility = 'visible'; c.vis = true; }
       let x = (x0 + (x1 - x0) * u + c.lane * spread) * vw;
       if (RTL) x = vw - x - c.w;
-      const y = (1.06 - 1.3 * u) * vh - c.h * u;
+      const travel = 1.3 * vh + c.h;
+      const y = 1.06 * vh - travel * u;
+      // Give each card a turn in the foreground while it crosses the viewing area.
+      const focusY = ((phone ? copyBottom : 0) + vh - c.h) / 2;
+      const focus = (1.06 * vh - focusY) / travel;
+      c.el.style.zIndex = 1000 - Math.round(Math.abs(u - focus) * 1000) + Math.round(c.depth * 4);
       const s = .84 + .24 * u;
       c.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(c.rot * (1 - u * .7)).toFixed(2)}deg) scale(${s.toFixed(3)})`;
       let o = clamp(u / .06, 0, 1);
       // phones: pieces dissolve before they pass under the heading, so it stays readable
       if (phone) o *= clamp((y - copyBottom) / (vh * .12), 0, 1);
       c.el.style.opacity = o.toFixed(3);
+      c.el.style.pointerEvents = o < .35 ? 'none' : '';
+      if (c.el.matches('button')) c.el.tabIndex = o < .35 || y > vh || y + c.h < 0 ? -1 : 0;
     });
   }
   let ticking = false;
