@@ -572,42 +572,21 @@ html[lang="en"] .rs-title .rw:has(em) { padding: .3em .22em .26em; margin: -.3em
 .rs-card { opacity: 0; transform: translateY(40px); transition: opacity .8s, transform .9s cubic-bezier(.2, .75, .2, 1); }
 .rs-card.in { opacity: 1; transform: none; }
 .rs-card:nth-child(2) { transition-delay: .12s; } .rs-card:nth-child(3) { transition-delay: .24s; }
-.rs-box { position: relative; aspect-ratio: 1.2; border-radius: 6px; overflow: hidden; }
-.rs-box::after { content: ""; position: absolute; inset: 0; opacity: .16; pointer-events: none; z-index: 6;
-  background-image: radial-gradient(rgba(255, 255, 255, .8) 1px, transparent 1px); background-size: 4px 4px; mix-blend-mode: overlay; }
-.rs-c1 .rs-box { background: #bca585; } .rs-c2 .rs-box { background: #9fad94; } .rs-c3 .rs-box { background: #575241; }
+.rs-gallery { display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  gap: 4px; aspect-ratio: 1.2; overflow: hidden; border-radius: 8px; background: #bca585; }
+.rs-gallery--placements .rs-photo:first-child { grid-column: 1 / -1; }
+.rs-gallery--paid { background: #353425; }
+.rs-photo { display: block; padding: 0; border: 0; min-width: 0; min-height: 0; overflow: hidden; background: #242424; cursor: zoom-in; }
+.rs-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%;
+  -webkit-user-drag: none; user-select: none; pointer-events: none; }
+.rs-gallery--paid img { object-fit: contain; }
+.rs-photo:focus-visible { position: relative; z-index: 1; outline: 3px solid #f2f0e5; outline-offset: -4px; }
+@media (hover: hover) { .rs-photo:hover img { filter: brightness(1.09); } }
 .rs-card h3 { font-family: var(--display); font-size: clamp(1.4rem, 2vw, 2rem); letter-spacing: -.035em; line-height: 1.1; margin: 24px 0 0; font-weight: 700; color: var(--ink); }
 .rs-card p { margin: 10px 0 0; color: #6b6955; line-height: 1.55; font-size: 1rem; max-width: 38ch; }
 html[lang="ar"] .rs-card p { max-width: none; }
-.rs img, .rs video { -webkit-user-drag: none; user-select: none; pointer-events: none; }
-/* 1: a moodboard of the work that keeps floating; pieces change every few seconds */
-.rs-p { position: absolute; border-radius: 6px; overflow: hidden; box-shadow: 0 22px 40px -18px rgba(40, 30, 15, .55); }
-.rs-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.rs-i1 { left: 6%; top: 14%; width: 44%; aspect-ratio: .8; animation: rsF1 7s ease-in-out infinite; }
-.rs-i2 { left: 40%; top: 8%; width: 40%; aspect-ratio: .9; animation: rsF2 8s ease-in-out infinite; z-index: 2; }
-.rs-i3 { left: 56%; top: 48%; width: 38%; aspect-ratio: 1.15; animation: rsF3 6s ease-in-out infinite; z-index: 3; }
-@keyframes rsF1 { 0%, 100% { transform: translate(0, 0) rotate(-2deg); } 50% { transform: translate(-6px, 10px) rotate(1deg); } }
-@keyframes rsF2 { 0%, 100% { transform: translate(0, 0) rotate(2deg); } 50% { transform: translate(8px, -6px) rotate(-1deg); } }
-@keyframes rsF3 { 0%, 100% { transform: translate(0, 0) rotate(-1deg); } 50% { transform: translate(-8px, -8px) rotate(2deg); } }
-.rs-swap img { opacity: 0; animation: rsSwap 9s infinite; }
-.rs-swap img:nth-child(2) { animation-delay: 3s; } .rs-swap img:nth-child(3) { animation-delay: 6s; }
-@keyframes rsSwap { 0% { opacity: 0; transform: scale(1.08); } 6% { opacity: 1; } 33% { opacity: 1; transform: scale(1); } 40% { opacity: 0; } 100% { opacity: 0; } }
-/* 2: a real client reel playing inside a phone-like frame */
-.rs-screen { position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 84%; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; z-index: 2;
-  background: #2a291e; box-shadow: 0 0 0 6px #f6f2ea, 0 30px 50px -20px rgba(20, 25, 15, .6); }
-.rs-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
-/* 3: posts glide past behind an arch that shows a new piece every few seconds */
-.rs-track { position: absolute; left: 0; top: 50%; translate: 0 -50%; display: flex; gap: 10px; width: max-content; animation: rsGlide 18s linear infinite; }
-.rs-track img { width: clamp(64px, 6vw, 92px); aspect-ratio: .9; object-fit: cover; border-radius: 6px; opacity: .85; display: block; }
-@keyframes rsGlide { to { transform: translateX(-50%); } }
-.rs-arch { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 32%; aspect-ratio: .78; border-radius: 999px 999px 10px 10px; overflow: hidden; z-index: 2;
-  box-shadow: 0 0 0 5px #575241, 0 24px 44px -16px rgba(0, 0, 0, .6); }
-.rs-arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* animations only run while the section is on screen */
-.rs:not(.live) .rs-p, .rs:not(.live) .rs-swap img, .rs:not(.live) .rs-track { animation-play-state: paused; }
 @media (max-width: 860px) { .rs-cards { grid-template-columns: 1fr; gap: 44px; max-width: 560px; } }
 @media (prefers-reduced-motion: reduce) {
-  .rs-p, .rs-track, .rs-swap img { animation: none !important; } .rs-swap img:first-child { opacity: 1; }
   .rs-card { opacity: 1; transform: none; transition: none; }
 }
 
@@ -1531,35 +1510,56 @@ html[lang=ar] .stage-bottom { direction: rtl; }
   <div class="rs-head">
     <div class="rs-eyebrow">Results</div>
     <h2 class="rs-title"><span>Results That</span> <em>Speak</em></h2>
-    <p class="rs-lead">Real brands, real work, and what changed after it went live.</p>
+    <p class="rs-lead">Campaigns in the real world, with results you can see.</p>
   </div>
   <div class="rs-cards">
-    <article class="rs-card rs-c1">
-      <div class="rs-box rs-collage" aria-hidden="true">
-        <div class="rs-p rs-i1"><img src="assets/work/allure/social-2.jpg" alt="" loading="lazy"></div>
-        <div class="rs-p rs-i2 rs-swap"><img src="assets/work/allure/social-8.jpg" alt="" loading="lazy"><img src="assets/work/allure/social-3.jpg" alt="" loading="lazy"><img src="assets/work/allure/social-5.jpg" alt="" loading="lazy"></div>
-        <div class="rs-p rs-i3 rs-swap"><img src="assets/work/allure/social-6.jpg" alt="" loading="lazy"><img src="assets/work/allure/social-9.jpg" alt="" loading="lazy"><img src="assets/work/allure/social-1.jpg" alt="" loading="lazy"></div>
+    <article class="rs-card">
+      <div class="rs-gallery rs-gallery--placements" role="group" aria-labelledby="rs-bus-title">
+        <button type="button" class="rs-photo" aria-haspopup="dialog">
+          <img src="assets/results/freez-bus-blue-front.jpg" alt="Blue Freez Mix bus wrap with three bottles" data-alt-ar="تصميم أزرق على حافلة فريز ميكس يعرض ثلاث عبوات" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="rs-photo" aria-haspopup="dialog">
+          <img src="assets/results/freez-bus-strawberry.jpg" alt="Freez Mix strawberry summer bus wrap" data-alt-ar="تصميم صيفي بنكهة الفراولة على حافلة فريز ميكس" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="rs-photo" aria-haspopup="dialog">
+          <img src="assets/results/freez-bus-blue-rear.jpg" alt="Rear view of the blue Freez Mix bus wrap" data-alt-ar="منظر خلفي للتصميم الأزرق على حافلة فريز ميكس" loading="lazy" decoding="async">
+        </button>
       </div>
-      <h3>Allure: A Beauty Brand Reborn</h3>
-      <p>A soft, premium identity and content for the beauty lounge, from the logo to every post.</p>
+      <h3 id="rs-bus-title">Freez Mix Bus Campaign</h3>
+      <p>Full bus wraps carried the Freez Mix summer campaign into the streets, with bold bottle artwork and Arabic copy about refreshment.</p>
     </article>
-    <article class="rs-card rs-c2">
-      <div class="rs-box" aria-hidden="true">
-        <div class="rs-screen"><video data-src="assets/work/mr-ashta/video-1.mp4" muted loop playsinline preload="none"></video></div>
+    <article class="rs-card">
+      <div class="rs-gallery rs-gallery--paid" role="group" aria-labelledby="rs-paid-title">
+        <button type="button" class="rs-photo" aria-haspopup="dialog">
+          <img src="assets/results/paid-messaging-campaigns.jpg" alt="Three campaigns showing messaging results and costs" data-alt-ar="نتائج المحادثات وتكاليفها في ثلاث حملات إعلانية" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="rs-photo" aria-haspopup="dialog">
+          <img src="assets/results/paid-traffic-awareness-engagement.jpg" alt="Traffic, awareness and engagement campaign results" data-alt-ar="نتائج حملات الزيارات والوعي والتفاعل" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="rs-photo" aria-haspopup="dialog">
+          <img src="assets/results/paid-messaging-183.jpg" alt="Engagement campaign with 183 conversations started" data-alt-ar="حملة تفاعل بدأت من خلالها 183 محادثة" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="rs-photo" aria-haspopup="dialog">
+          <img src="assets/results/paid-messaging-186.jpg" alt="Engagement campaign with 186 conversations started" data-alt-ar="حملة تفاعل بدأت من خلالها 186 محادثة" loading="lazy" decoding="async">
+        </button>
       </div>
-      <h3>Mr. Ashta: Food That Stops the Scroll</h3>
-      <p>Mouth-watering reels and food photography that keep the restaurant on everyone's feed.</p>
+      <h3 id="rs-paid-title">Paid Campaign Results</h3>
+      <p>One messaging campaign started 649 conversations at $0.19 per conversation. A separate awareness campaign reached 48,815 people.</p>
     </article>
-    <article class="rs-card rs-c3">
-      <div class="rs-box" aria-hidden="true">
-        <div class="rs-track">
-          <img src="assets/work/code-nutty/social-1.jpg" alt="" loading="lazy"><img src="assets/work/code-nutty/social-3.jpg" alt="" loading="lazy"><img src="assets/work/code-nutty/social-8.jpg" alt="" loading="lazy"><img src="assets/work/code-nutty/social-9.jpg" alt="" loading="lazy"><img src="assets/work/code-nutty/social-2.jpg" alt="" loading="lazy"><img src="assets/work/code-nutty/social-7.jpg" alt="" loading="lazy">
-          <img src="assets/work/code-nutty/social-1.jpg" alt="" loading="lazy"><img src="assets/work/code-nutty/social-3.jpg" alt="" loading="lazy"><img src="assets/work/code-nutty/social-8.jpg" alt="" loading="lazy"><img src="assets/work/code-nutty/social-9.jpg" alt="" loading="lazy"><img src="assets/work/code-nutty/social-2.jpg" alt="" loading="lazy"><img src="assets/work/code-nutty/social-7.jpg" alt="" loading="lazy">
-        </div>
-        <div class="rs-arch rs-swap"><img src="assets/work/code-nutty/social-6.jpg" alt="" loading="lazy"><img src="assets/work/code-nutty/social-9.jpg" alt="" loading="lazy"><img src="assets/work/code-nutty/social-3.jpg" alt="" loading="lazy"></div>
+    <article class="rs-card">
+      <div class="rs-gallery rs-gallery--placements" role="group" aria-labelledby="rs-outdoor-title">
+        <button type="button" class="rs-photo" aria-haspopup="dialog">
+          <img src="assets/results/freez-bridge-banner.jpg" alt="Freez Mix flavor banner on a pedestrian bridge" data-alt-ar="إعلان نكهات فريز ميكس على جسر للمشاة" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="rs-photo" aria-haspopup="dialog">
+          <img src="assets/results/freez-roadside-billboard.jpg" alt="Blue Freez Mix summer billboard beside the road" data-alt-ar="لوحة صيفية زرقاء لفريز ميكس على جانب الطريق" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="rs-photo" aria-haspopup="dialog">
+          <img src="assets/results/freez-storefront-wrap.jpg" alt="Colorful Freez Mix graphics across a storefront" data-alt-ar="تصاميم فريز ميكس الملوّنة على واجهة متجر" loading="lazy" decoding="async">
+        </button>
       </div>
-      <h3>Code Nutty: Learning Made Bright</h3>
-      <p>Bright, friendly social media that speaks to kids and parents alike, every season.</p>
+      <h3 id="rs-outdoor-title">Freez Mix Outdoor Placements</h3>
+      <p>Freez Mix appeared on a roadside billboard, a pedestrian bridge banner and a storefront wrap.</p>
     </article>
   </div>
 </section>
@@ -1727,13 +1727,13 @@ html[lang=ar] .stage-bottom { direction: rtl; }
     'Social Media': 'السوشال ميديا', 'Video Production': 'إنتاج الفيديو', 'Marketing': 'التسويق',
     'Sectors we work in': 'القطاعات التي نعمل بها',
     'Results': 'النتائج', 'Results That': 'نتائج', 'Speak': 'تتحدث',
-    'Real brands, real work, and what changed after it went live.': 'علامات حقيقية، وشغل حقيقي، وما تغيّر بعد إطلاقه.',
-    'Allure: A Beauty Brand Reborn': 'Allure: علامة تجميل بروح جديدة',
-    'A soft, premium identity and content for the beauty lounge, from the logo to every post.': 'هوية ناعمة وفاخرة ومحتوى لصالون التجميل، من الشعار حتى كل منشور.',
-    'Mr. Ashta: Food That Stops the Scroll': 'مستر قشطة: أكل يوقف السكرول',
-    "Mouth-watering reels and food photography that keep the restaurant on everyone's feed.": 'ريلز وتصوير أكل يفتح النفس، يخلّي المطعم حاضر عند الكل.',
-    'Code Nutty: Learning Made Bright': 'Code Nutty: تعلّم بألوان مشرقة',
-    'Bright, friendly social media that speaks to kids and parents alike, every season.': 'سوشال ميديا مشرقة وودودة تحكي مع الأطفال والأهل، كل موسم.',
+    'Campaigns in the real world, with results you can see.': 'حملات على أرض الواقع، ونتائج يمكنك رؤيتها.',
+    'Freez Mix Bus Campaign': 'حملة فريز ميكس الصيفية على الحافلات',
+    'Full bus wraps carried the Freez Mix summer campaign into the streets, with bold bottle artwork and Arabic copy about refreshment.': 'ظهرت حملة فريز ميكس الصيفية على حافلات مغطّاة بتصاميم إعلانية كاملة، تجمع بين صور العبوات ورسائل بالعربية عن الانتعاش.',
+    'Paid Campaign Results': 'نتائج الحملات الإعلانية المدفوعة',
+    'One messaging campaign started 649 conversations at $0.19 per conversation. A separate awareness campaign reached 48,815 people.': 'سجّلت إحدى حملات الرسائل بدء 649 محادثة بتكلفة $0.19 لكل محادثة. ووصلت حملة منفصلة للتوعية إلى 48,815 شخصاً.',
+    'Freez Mix Outdoor Placements': 'إعلانات فريز ميكس الخارجية',
+    'Freez Mix appeared on a roadside billboard, a pedestrian bridge banner and a storefront wrap.': 'ظهرت إعلانات فريز ميكس على لوحة بجانب الطريق، وعلى جسر للمشاة، وعلى واجهة متجر.',
     'Our Strategy': 'استراتيجيتنا', 'Understand': 'نفهم', 'Create': 'نبتكر', 'Grow': 'ننمو',
     'Your people and your market': 'جمهورك وسوقك', 'One clear idea, beautifully made': 'فكرة واحدة واضحة، بتنفيذ جميل',
     'Measure, learn and do more of what works': 'نقيس ونتعلّم ونكثّر مما ينجح',
@@ -2255,19 +2255,21 @@ const kaiaSectorKey = key => KAIA_SECTOR_ALIASES.get(key) ?? key;
     <div class="lb-bottom">${T('Use the arrows or swipe to see more', 'استخدم الأسهم أو اسحب لرؤية المزيد')}</div>`;
   document.body.appendChild(lb);
   const lbMedia = lb.querySelector('.lb-media'), lbCap = lb.querySelector('.lb-cap');
-  let lbList = [], lbIdx = 0, lbFrom = null;
+  let lbList = [], lbIdx = 0, lbFrom = null, lbTitle = '';
   function lbShow(i) {
     lbIdx = (i + lbList.length) % lbList.length;
     const p = lbList[lbIdx], img = p.querySelector('img'), v = p.querySelector('video');
     lbMedia.innerHTML = img ? `<img src="${esc(img.getAttribute('src'))}" alt="${esc(img.alt)}">`
       : v ? `<video src="${esc(v.dataset.src || v.getAttribute('src'))}" controls autoplay loop playsinline></video>`
       : `<div class="lb-ph">${esc(p.dataset.label)}</div>`;
-    lbCap.innerHTML = `<b>${esc(p.dataset.brand)}</b> &middot; ${esc(p.dataset.label)} &middot; ${lbIdx + 1} / ${lbList.length}`;
+    const title = p.dataset.brand || lbTitle, caption = p.dataset.label || img?.alt || '';
+    lbCap.innerHTML = `<b>${esc(title)}</b> &middot; ${esc(caption)} &middot; ${lbIdx + 1} / ${lbList.length}`;
     const multi = lbList.length > 1;
     lb.querySelectorAll('.lb-nav').forEach(b => b.hidden = !multi);
   }
-  function lbOpen(post) {
-    lbList = [...stack.querySelectorAll('.post')];
+  function lbOpen(post, gallery = [...stack.querySelectorAll('.post')], title = '') {
+    lbList = gallery;
+    lbTitle = title;
     lbFrom = post;
     lb.hidden = false; document.documentElement.classList.add('lb-open');
     requestAnimationFrame(() => lb.classList.add('in'));
@@ -2302,6 +2304,17 @@ const kaiaSectorKey = key => KAIA_SECTOR_ALIASES.get(key) ?? key;
   stack.addEventListener('keydown', e => {
     const p = e.target.closest('.post');
     if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lbOpen(p); }
+  });
+
+  document.querySelectorAll('.rs-gallery').forEach(gallery => {
+    const photos = [...gallery.querySelectorAll('.rs-photo')];
+    const title = document.getElementById(gallery.getAttribute('aria-labelledby')).textContent;
+    photos.forEach(photo => {
+      const img = photo.querySelector('img');
+      if (AR) img.alt = img.dataset.altAr;
+      photo.setAttribute('aria-label', T('View ', 'عرض ') + img.alt);
+      photo.addEventListener('click', () => lbOpen(photo, photos, title));
+    });
   });
 
   function renderClient(c) {
@@ -3800,20 +3813,14 @@ return {};
 </script>
 
 <script>
-// Results: cards rise in as they enter; the moodboard and the gliding posts only move while on screen;
-// the reel loads and plays only when its card is visible (no download before that).
+// Results cards rise as they come into view.
 (() => {
-  const sec = document.getElementById('results');
-  if (!sec) return;
-  const cards = [...sec.querySelectorAll('.rs-card')], video = sec.querySelector('.rs-screen video');
-  if (!('IntersectionObserver' in window)) { cards.forEach(c => c.classList.add('in')); sec.classList.add('live'); return; }
-  const ioCards = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ioCards.unobserve(e.target); } }), { threshold: .2 });
-  cards.forEach(c => ioCards.observe(c));
-  new IntersectionObserver(es => es.forEach(e => sec.classList.toggle('live', e.isIntersecting)), { rootMargin: '10% 0px' }).observe(sec);
-  if (video) new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { if (!video.src) video.src = video.dataset.src; video.play().catch(() => {}); }
-    else video.pause();
-  }), { threshold: .25 }).observe(video);
+  const cards = [...document.querySelectorAll('#results .rs-card')];
+  if (!('IntersectionObserver' in window)) { cards.forEach(c => c.classList.add('in')); return; }
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
+  }), { threshold: .2 });
+  cards.forEach(card => observer.observe(card));
 })();
 </script>
 
